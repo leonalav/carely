@@ -11,8 +11,10 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { View } from 'react-native';
 
+import { Intro } from '@/components/intro';
 import { ElderProvider } from '@/data/elder-context';
 import { colors } from '@/theme/tokens';
 
@@ -29,16 +31,24 @@ export default function RootLayout() {
     ...MaterialCommunityIcons.font,
   });
 
-  useEffect(() => {
-    if (loaded || error) SplashScreen.hideAsync();
-  }, [loaded, error]);
+  const ready = loaded || !!error;
+  const [intro, setIntro] = useState(true);
 
-  if (!loaded && !error) return null;
+  // The intro draws the same cream background and mark as the native splash,
+  // so hide the splash as soon as the intro is on screen.
+  useEffect(() => {
+    SplashScreen.hideAsync();
+  }, []);
 
   return (
-    <ElderProvider>
-      <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface } }} />
-    </ElderProvider>
+    <View style={{ flex: 1, backgroundColor: colors.surface }}>
+      {ready ? (
+        <ElderProvider>
+          <StatusBar style="dark" />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.surface } }} />
+        </ElderProvider>
+      ) : null}
+      {intro ? <Intro ready={ready} onDone={() => setIntro(false)} /> : null}
+    </View>
   );
 }

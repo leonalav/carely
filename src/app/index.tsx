@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
+import { Logo, Wordmark } from '@/components/logo';
 import { T } from '@/components/text';
 import { Button, HelpButton, Row, Screen, useInfoSheet } from '@/components/ui';
 import { SUPPORT_LINE } from '@/data/mock';
@@ -46,11 +47,9 @@ export default function ChooseRole() {
       header={
         <Row style={styles.brand}>
           <Row>
-            <View style={styles.logo}>
-              <Icon name="health_and_safety" color={colors.onPrimary} />
-            </View>
-            <View>
-              <T variant="titleMd">Carely</T>
+            <Logo size={44} />
+            <View style={{ gap: 2 }}>
+              <Wordmark height={26} />
               <T variant="labelSm" color={colors.primary}>
                 Vietnam Elder Care
               </T>
@@ -152,14 +151,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space.md,
     paddingTop: space.md,
     paddingBottom: space.sm,
-  },
-  logo: {
-    width: 40,
-    height: 40,
-    borderRadius: radius.lg,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   roleCard: {
     flexDirection: 'row',

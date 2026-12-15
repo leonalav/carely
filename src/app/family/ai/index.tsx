@@ -29,7 +29,7 @@ export default function CarelyAgent() {
           title="Carely AI"
           right={
             <Row gap={space.xs}>
-              <Button label="Carely" icon="home_health" variant="tonal" small onPress={() => router.dismissTo('/family')} />
+              <Button label="Carely" icon="carely" variant="outline" small onPress={() => router.dismissTo('/family')} />
               <HelpButton compact onPress={() => info('Carely AI', `Ask about vitals, medicines, bookings or visits. ${DISCLAIMER}`)} />
             </Row>
           }

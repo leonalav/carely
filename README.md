@@ -9,6 +9,15 @@ It is built from the 25 screens of the Stitch project "Elderly Care Platform" an
 
 All data is mock data in `src/data/`. Buttons, sheets and flows work, but nothing is sent to a server.
 
+## Launch intro
+
+`src/components/intro.tsx` plays an animated brand intro on launch, made with GSAP (`gsap/gsap-core`).
+The logo is split into layers in `assets/images/brand/` (crescent, arc, two leaves, dot, and one image per letter of "Carely").
+GSAP tweens plain numbers and copies them into `Animated.Value`s, so it runs in Expo Go with no DOM.
+A slim bar fills until the fonts are loaded, then the intro fades into the app. With Reduce Motion on, it skips to the end.
+
+Use `<Logo />` or `<Wordmark />` from `src/components/logo.tsx`, or `<Icon name="carely" />` in any icon slot.
+
 ## Run it on your phone
 
 You need Node.js 22.13 or newer, and the **Expo Go** app on your phone (App Store or Google Play).
@@ -50,7 +59,7 @@ src/
     elderly/games.tsx   Brain games
     caregiver/(tabs)/   Home, Jobs, Earnings, Growth tabs
     caregiver/          Active shift, shift history
-  components/           UI kit (buttons, cards, sheets, tabs, chart, icons)
+  components/           UI kit (buttons, cards, sheets, tabs, chart, icons, logo, intro)
   data/                 Mock data (elders, caregivers, jobs, AI replies)
   theme/tokens.ts       Colors, type scale, spacing from the Stitch design
 design/                 The original Stitch screens (HTML) and photos

@@ -62,7 +62,7 @@ export function AiShell({
             />
           ))}
         </View>
-        <RailButton icon="home_health" label="Back to Carely app" tone onPress={() => router.dismissTo('/family')} />
+        <RailButton icon="carely" label="Back to Carely app" onPress={() => router.dismissTo('/family')} />
       </View>
 
       <View style={{ flex: 1, minWidth: 0 }}>
@@ -139,8 +139,8 @@ export function AiShell({
           </View>
           <Button
             label="Back to Carely app"
-            icon="home_health"
-            variant="tonal"
+            icon="carely"
+            variant="outline"
             onPress={() => {
               setDrawer(false);
               router.dismissTo('/family');
@@ -173,7 +173,7 @@ function RailButton({
       accessibilityLabel={label}
       onPress={onPress}
       style={[styles.railButton, { backgroundColor: bg }, !selected && !tone && styles.outlined]}>
-      <Icon name={icon} size={20} color={fg} />
+      <Icon name={icon} size={icon === 'carely' ? 28 : 20} color={fg} />
     </Pressable>
   );
 }

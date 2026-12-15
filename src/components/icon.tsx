@@ -2,6 +2,7 @@ import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import type { ComponentProps } from 'react';
 
+import { Logo } from '@/components/logo';
 import { colors } from '@/theme/tokens';
 
 type MIName = ComponentProps<typeof MaterialIcons>['name'];
@@ -25,7 +26,7 @@ const community: Record<string, MCIName> = {
 
 /**
  * Renders an icon by its Material Symbols name as written in the Stitch HTML,
- * e.g. `<Icon name="family_restroom" />`.
+ * e.g. `<Icon name="family_restroom" />`. `name="carely"` shows the Carely logo.
  */
 export function Icon({
   name,
@@ -36,6 +37,8 @@ export function Icon({
   size?: number;
   color?: string;
 }) {
+  // The Carely brand mark, so any icon slot (buttons, rails) can show the logo.
+  if (name === 'carely') return <Logo size={size} />;
   if (community[name]) {
     return <MaterialCommunityIcons name={community[name]} size={size} color={color} />;
   }
