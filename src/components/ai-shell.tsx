@@ -6,6 +6,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Icon } from '@/components/icon';
 import { T } from '@/components/text';
 import { Button, Row } from '@/components/ui';
+import { VoiceSheet } from '@/components/voice';
 import { colors, radius, space, target, type } from '@/theme/tokens';
 
 const threads: { icon: string; title: string; time: string; href: Href; day: 'Today' | 'Yesterday' }[] = [
@@ -25,6 +26,7 @@ export function AiShell({
   onSend,
   placeholder = 'Ask Carely AI…',
   active,
+  onCamera,
 }: {
   header: ReactNode;
   children: ReactNode;
@@ -32,8 +34,11 @@ export function AiShell({
   placeholder?: string;
   /** Which rail item is highlighted. */
   active?: 'chat' | 'scan';
+  /** Camera button in the composer. Defaults to opening the medicine scanner. */
+  onCamera?: () => void;
 }) {
   const [drawer, setDrawer] = useState(false);
+  const [voice, setVoice] = useState(false);
   const [text, setText] = useState('');
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
@@ -72,7 +77,7 @@ export function AiShell({
         </ScrollView>
         <View style={[styles.composerWrap, { paddingBottom: Math.max(insets.bottom, space.md) }]}>
           <View style={styles.composer}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Scan medicine" onPress={() => router.push('/family/ai/scan')} style={styles.composerIcon}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Scan medicine" onPress={onCamera ?? (() => router.push('/family/ai/scan?open=1'))} style={styles.composerIcon}>
               <Icon name="photo_camera" size={20} color={colors.primary} />
             </Pressable>
             <TextInput
@@ -85,12 +90,19 @@ export function AiShell({
               accessibilityLabel="Message Carely AI"
               style={styles.input}
             />
+            {text.trim() ? null : (
+              <Pressable accessibilityRole="button" accessibilityLabel="Speak your question" onPress={() => setVoice(true)} style={styles.composerIcon}>
+                <Icon name="mic" size={20} color={colors.primary} />
+              </Pressable>
+            )}
             <Pressable accessibilityRole="button" accessibilityLabel="Send" onPress={send} style={[styles.composerIcon, { backgroundColor: colors.primary }]}>
               <Icon name="arrow_upward" size={20} color={colors.onPrimary} />
             </Pressable>
           </View>
         </View>
       </View>
+
+      <VoiceSheet visible={voice} onClose={() => setVoice(false)} onResult={onSend} title="Ask Carely AI" />
 
       <Modal visible={drawer} transparent animationType="fade" onRequestClose={() => setDrawer(false)}>
         <Pressable style={styles.scrim} onPress={() => setDrawer(false)} accessibilityLabel="Close chat history" />

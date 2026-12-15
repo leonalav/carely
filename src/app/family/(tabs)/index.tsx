@@ -209,7 +209,7 @@ export default function FamilyHome() {
         <Badge label="Chat & Voice" icon="auto_awesome" tone="secondary" />
       </Row>
       <Row style={{ alignItems: 'stretch' }}>
-        <Card href="/family/ai/scan" style={{ flex: 1 }}>
+        <Card href="/family/ai/scan?open=1" style={{ flex: 1 }}>
           <IconTile name="photo_camera" tone="primary" />
           <T variant="titleMd">Medication look-up</T>
           <T variant="labelSm" color={colors.onSurfaceVariant}>

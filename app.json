@@ -32,6 +32,20 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 176
         }
+      ],
+      "expo-secure-store",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Carely uses the camera to read medicine labels, ID cards and documents.",
+          "microphonePermission": "Carely uses the microphone so you can talk to the Carely voice assistant."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Carely uses the microphone so you can talk to the Carely voice assistant."
+        }
       ]
     ],
     "experiments": {

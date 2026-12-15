@@ -3,6 +3,7 @@ import { Image, StyleSheet, View } from 'react-native';
 
 import { T } from '@/components/text';
 import { Avatar, Badge, Button, Card, HelpButton, IconTile, Row, SectionHeader, Screen, TopBar, useInfoSheet } from '@/components/ui';
+import { VoiceSheet } from '@/components/voice';
 import { photos } from '@/data/mock';
 import { colors, radius, space } from '@/theme/tokens';
 
@@ -22,6 +23,8 @@ export default function FamilyBoard() {
   const [info, sheet] = useInfoSheet(true);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState<string | null>(null);
+  const [recording, setRecording] = useState(false);
+  const [sent, setSent] = useState<string[]>([]);
   const p = album[idx];
   const step = (d: number) => setIdx((i) => (i + d + album.length) % album.length);
 
@@ -85,7 +88,23 @@ export default function FamilyBoard() {
         icon="mic"
         variant="tonal"
         label="Send voice reply to family"
-        onPress={() => info('Voice Reply Ready', 'Speak your message for Minh and Mai. Carely will send it to the Family Hub right away.')}
+        onPress={() => setRecording(true)}
+      />
+      {sent.map((m, i) => (
+        <Card key={i} tone="success">
+          <T variant="labelMd" color={colors.primary}>
+            Sent to Minh & Mai ✓
+          </T>
+          <T variant="bodyLg">“{m}”</T>
+        </Card>
+      ))}
+      <VoiceSheet
+        large
+        language="vi"
+        visible={recording}
+        onClose={() => setRecording(false)}
+        title="Nói lời nhắn cho gia đình"
+        onResult={(t) => setSent((s) => [...s, t])}
       />
       {sheet}
     </Screen>

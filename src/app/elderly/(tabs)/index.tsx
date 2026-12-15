@@ -6,6 +6,7 @@ import { Icon } from '@/components/icon';
 import { T } from '@/components/text';
 import { Avatar, Badge, Button, Card, Grid, HelpButton, Row, SectionHeader, Screen, Sheet, useInfoSheet } from '@/components/ui';
 import { photos } from '@/data/mock';
+import { speak } from '@/lib/speech';
 import { colors, radius, space, targetLarge } from '@/theme/tokens';
 
 const moods = [
@@ -61,7 +62,7 @@ export default function ElderlyHome() {
         <Button large block label="Call caregiver" icon="support_agent" variant="tonal" onPress={() => info('Calling Minh Anh…', 'Calling your caregiver Minh Anh now.')} />
       </View>
 
-      <Pressable accessibilityRole="button" onPress={() => router.navigate('/elderly/voice')} style={({ pressed }) => [styles.voice, pressed && { opacity: 0.9 }]}>
+      <Pressable accessibilityRole="button" onPress={() => router.navigate('/elderly/voice?listen=1')} style={({ pressed }) => [styles.voice, pressed && { opacity: 0.9 }]}>
         <View style={styles.mic}>
           <Icon name="mic" size={40} color={colors.onPrimary} />
         </View>
@@ -88,7 +89,7 @@ export default function ElderlyHome() {
         </T>
         <View style={{ gap: space.sm }}>
           <Button large block label={taken ? 'Taken ✓' : 'I took it'} icon="check_circle" disabled={taken} onPress={() => setTaken(true)} />
-          <Button large block label="Read aloud" icon="volume_up" variant="neutral" onPress={() => info('Reading aloud', '“Bà Lan ơi, đến giờ uống thuốc huyết áp rồi ạ.”')} />
+          <Button large block label="Read aloud" icon="volume_up" variant="neutral" onPress={() => speak('Bà Lan ơi, đến giờ uống thuốc huyết áp rồi ạ. Bà uống một viên sau bữa sáng, với một ly nước ấm nhé.', { slow: true })} />
         </View>
       </Card>
       <Card tone="low">

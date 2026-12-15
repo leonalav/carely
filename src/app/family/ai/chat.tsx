@@ -1,24 +1,32 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { AiHeader, AiMessage, AiShell, UserMessage } from '@/components/ai-shell';
 import { T } from '@/components/text';
 import { Avatar, Badge, Button, Card, Disclaimer, HelpButton, Row, Sheet, useInfoSheet } from '@/components/ui';
-import { replyTo } from '@/data/ai';
 import { DISCLAIMER, photos } from '@/data/mock';
+import { useCarelyChat } from '@/lib/use-carely-chat';
 import { colors, space } from '@/theme/tokens';
+
+const seed = [
+  {
+    q: 'How was Mrs. Lan’s blood pressure this week, and should I refill her Amlodipine?',
+    a: 'Mrs. Lan’s 7-day blood pressure is steady at 122/78 mmHg with 95% adherence. She only has 3 tablets left, so I prepared a refill from Long Chau (85,000₫).',
+  },
+  { q: 'Also book Minh Anh for tomorrow morning 9 AM to 1 PM.', a: 'Minh Anh is free tomorrow 09:00–13:00. The 4h visit is 560,000₫; review and pay in Carely.' },
+];
 
 /** "Carely AI — Active Chat". */
 export default function CarelyChat() {
   const [info, sheet] = useInfoSheet();
   const [confirm, setConfirm] = useState(false);
   const [ordered, setOrdered] = useState(false);
-  const [extra, setExtra] = useState<{ q: string; a: string }[]>([]);
+  const { turns: extra, ask } = useCarelyChat('family', seed);
 
   return (
     <AiShell
       active="chat"
-      onSend={(q) => setExtra((e) => [...e, { q, a: replyTo(q) }])}
+      onSend={(q) => ask(q)}
       header={<AiHeader back title="Amlodipine 5mg" right={<HelpButton compact onPress={() => info('Carely AI', DISCLAIMER)} />} />}>
       <UserMessage>How was Mrs. Lan’s blood pressure this week, and should I refill her Amlodipine?</UserMessage>
       <AiMessage tag="Carely DB">
@@ -79,8 +87,8 @@ export default function CarelyChat() {
       {extra.map((t, i) => (
         <View key={i} style={{ gap: space.md }}>
           <UserMessage>{t.q}</UserMessage>
-          <AiMessage tag="Carely DB">
-            <T>{t.a}</T>
+          <AiMessage tag={t.live ? 'Carely AI' : 'Demo'}>
+            {t.a === null ? <ActivityIndicator color={colors.primary} style={{ alignSelf: 'flex-start' }} /> : <T>{t.a}</T>}
           </AiMessage>
         </View>
       ))}

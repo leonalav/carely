@@ -1,9 +1,15 @@
-import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { Icon } from '@/components/icon';
 import { T } from '@/components/text';
 import { Button, Card, HelpButton, IconTile, Row, SectionHeader, Screen, TopBar, useInfoSheet } from '@/components/ui';
+import { AiSetupNote, MicButton, PermissionNote, Waveform } from '@/components/voice';
+import { useAiConfig } from '@/lib/ai';
+import { speak, stopSpeaking } from '@/lib/speech';
+import { useCarelyChat } from '@/lib/use-carely-chat';
+import { useVoiceInput } from '@/lib/use-voice-input';
 import { colors, radius, space } from '@/theme/tokens';
 
 const prompts = [
@@ -18,23 +24,31 @@ const audio = [
   { id: 'tcs', icon: 'music_note', title: 'Trinh Cong Son Classics', sub: 'Soft acoustic playlist' },
 ];
 
-/** "Elderly Voice Assistant". Speech is simulated for the demo. */
-export default function VoiceAssistant() {
-  const [info, sheet] = useInfoSheet(true);
-  const [listening, setListening] = useState(false);
-  const [asked, setAsked] = useState('“Nhắc tôi uống thuốc buổi tối lúc 7 giờ.”');
-  const [reply, setReply] = useState('“Vâng ạ, tôi đã đặt nhắc nhở uống thuốc huyết áp lúc 19:00 tối nay cho bà Lan.”');
-  const [playing, setPlaying] = useState<string | null>(null);
+const noSeed: { q: string; a: string }[] = [];
+/** Demo answers when no AI endpoint is set up. */
+const elderFallback = (q: string) =>
+  prompts.find((p) => p.say.includes(q))?.reply ?? 'Dạ, bà ơi, Carely chưa kết nối được trợ lý AI. Con trai Minh sẽ cài đặt giúp bà nhé.';
 
-  const listen = () => {
-    if (listening) return;
-    setListening(true);
-    setTimeout(() => {
-      setListening(false);
-      setAsked('“Hôm nay trời thế nào?”');
-      setReply('“Hôm nay TP.HCM nắng nhẹ, 31 độ. Bà nhớ uống đủ nước nhé.”');
-    }, 1800);
-  };
+/** "Elderly Voice Assistant": speak in Vietnamese, Carely answers and reads the reply aloud. */
+export default function VoiceAssistant() {
+  const params = useLocalSearchParams<{ listen?: string }>();
+  const [info, sheet] = useInfoSheet(true);
+  const { configured } = useAiConfig();
+  const { turns, ask } = useCarelyChat('elder', noSeed, elderFallback);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const voice = useVoiceInput({ language: 'vi', onText: (t) => ask(t, { speakReply: true }) });
+  const { start } = voice;
+
+  const last = turns[turns.length - 1];
+  const asked = last ? `“${last.q}”` : '“Nhắc tôi uống thuốc buổi tối lúc 7 giờ.”';
+  const reply = last ? (last.a ? `“${last.a}”` : null) : '“Vâng ạ, tôi đã đặt nhắc nhở uống thuốc huyết áp lúc 19:00 tối nay cho bà Lan.”';
+  const listening = voice.status === 'recording';
+
+  // Opened from "Tap to speak" on Home: start listening straight away.
+  useEffect(() => {
+    if (params.listen === '1' && configured) start();
+  }, [params.listen, configured, start]);
+  useEffect(() => stopSpeaking, []);
 
   return (
     <Screen
@@ -49,20 +63,22 @@ export default function VoiceAssistant() {
         />
       }>
       <View style={{ alignItems: 'center', gap: space.sm }}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Tap to speak"
-          onPress={listen}
-          style={[styles.mic, listening && { backgroundColor: colors.primaryContainer, borderColor: colors.inversePrimary }]}>
-          <Icon name={listening ? 'graphic_eq' : 'mic'} size={64} color={colors.onPrimary} />
-        </Pressable>
+        <MicButton size={124} status={voice.status} level={voice.level} onPress={listening ? voice.stop : start} />
+        <Waveform level={voice.level} active={listening} height={48} />
         <T variant="headlineMd" center>
-          {listening ? 'Listening…' : 'Tap to speak'}
+          {listening ? 'Đang nghe…' : voice.status === 'transcribing' ? 'Đợi một chút…' : 'Tap to speak'}
         </T>
         <T variant="bodyLg" color={colors.onSurfaceVariant} center>
-          Speak naturally. Carely listens at your pace.
+          {listening ? 'Bà cứ nói, nói xong Carely sẽ tự trả lời.' : 'Speak naturally. Carely listens at your pace.'}
         </T>
+        {voice.error ? (
+          <T variant="bodyMd" color={colors.error} center>
+            {voice.error}
+          </T>
+        ) : null}
       </View>
+      {!configured ? <AiSetupNote /> : null}
+      {voice.status === 'denied' ? <PermissionNote what="microphone" /> : null}
 
       <Card highlight>
         <Row gap={space.sm}>
@@ -76,11 +92,15 @@ export default function VoiceAssistant() {
         </Row>
         <T variant="bodyLg">{asked}</T>
         <View style={styles.reply}>
-          <T variant="bodyLg" color={colors.onSecondaryContainer}>
-            {reply}
-          </T>
+          {reply ? (
+            <T variant="bodyLg" color={colors.onSecondaryContainer}>
+              {reply}
+            </T>
+          ) : (
+            <ActivityIndicator color={colors.primary} />
+          )}
         </View>
-        <Button large block icon="volume_up" variant="tonal" label="Read reply aloud" onPress={() => info('Reading aloud', reply)} />
+        <Button large block icon="volume_up" variant="tonal" label="Read reply aloud" disabled={!reply} onPress={() => reply && speak(reply, { slow: true })} />
       </Card>
 
       <SectionHeader large title="Try saying or tapping" />
@@ -88,10 +108,7 @@ export default function VoiceAssistant() {
         <Pressable
           key={p.say}
           accessibilityRole="button"
-          onPress={() => {
-            setAsked(p.say);
-            setReply(`“${p.reply}”`);
-          }}
+          onPress={() => ask(p.say.replace(/[“”]/g, ''), { speakReply: true })}
           style={({ pressed }) => [styles.prompt, pressed && { backgroundColor: colors.surfaceHigh }]}>
           <T variant="titleMd" style={{ flex: 1 }}>
             {p.say}
@@ -129,16 +146,6 @@ export default function VoiceAssistant() {
 }
 
 const styles = StyleSheet.create({
-  mic: {
-    width: 140,
-    height: 140,
-    borderRadius: 70,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderWidth: 10,
-    borderColor: colors.secondaryContainer,
-  },
   reply: { padding: space.md, borderRadius: radius.md, backgroundColor: colors.secondaryContainer },
   prompt: {
     flexDirection: 'row',

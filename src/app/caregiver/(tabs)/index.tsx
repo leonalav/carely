@@ -7,6 +7,7 @@ import { Icon } from '@/components/icon';
 import { T } from '@/components/text';
 import { Avatar, Badge, Button, Card, Grid, IconButton, Row, SectionHeader, Screen, Sheet, useInfoSheet } from '@/components/ui';
 import { jobs } from '@/data/jobs';
+import { VoiceSheet } from '@/components/voice';
 import { photos, vnd } from '@/data/mock';
 import { colors, radius, space } from '@/theme/tokens';
 
@@ -26,6 +27,8 @@ export default function CaregiverHome() {
   const [checkedIn, setCheckedIn] = useState(false);
   const [accepted, setAccepted] = useState(false);
   const [sos, setSos] = useState(false);
+  const [dictating, setDictating] = useState(false);
+  const [notes, setNotes] = useState<string[]>([]);
   const urgent = jobs[0];
 
   return (
@@ -105,13 +108,28 @@ export default function CaregiverHome() {
             { icon: 'swap_horiz', label: 'Handover' },
             { icon: 'report_problem', label: 'Incident' },
           ].map((t) => (
-            <Pressable key={t.label} style={styles.tool} onPress={() => (t.label === 'Vitals' ? router.push('/caregiver/shift') : info(t.label, `${t.label} for Mrs. Lan’s shift. Speak in Vietnamese, Carely transcribes it into the family report.`))}>
+            <Pressable key={t.label} style={styles.tool} onPress={() => (t.label === 'Vitals' ? router.push('/caregiver/shift') : t.label === 'VN Note' ? setDictating(true) : info(t.label, `${t.label} for Mrs. Lan’s shift. Speak in Vietnamese, Carely transcribes it into the family report.`))}>
               <Icon name={t.icon} size={22} color={t.label === 'Incident' ? colors.error : colors.primary} />
               <T variant="labelSm">{t.label}</T>
             </Pressable>
           ))}
         </Row>
+        {notes.map((n, i) => (
+          <View key={i} style={styles.notes}>
+            <T variant="labelSm" color={colors.primary}>
+              Voice note • added to family report
+            </T>
+            <T variant="labelMd">{n}</T>
+          </View>
+        ))}
       </Card>
+      <VoiceSheet
+        language="vi"
+        visible={dictating}
+        onClose={() => setDictating(false)}
+        title="VN Note • speak in Vietnamese"
+        onResult={(t) => setNotes((n) => [...n, t])}
+      />
 
       <Card tone="primary">
         <T variant="labelSm" color={colors.onPrimary}>

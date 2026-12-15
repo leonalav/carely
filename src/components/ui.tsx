@@ -514,12 +514,18 @@ export function Field(props: {
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
-  keyboard?: 'default' | 'number-pad' | 'phone-pad' | 'email-address';
+  keyboard?: 'default' | 'number-pad' | 'phone-pad' | 'email-address' | 'url';
+  /** Hide the text (for secrets). */
+  secure?: boolean;
+  optional?: boolean;
 }) {
   return (
     <View style={{ gap: 4 }}>
       <T variant="labelSm" color={colors.onSurfaceVariant}>
-        {props.label} <T variant="labelSm" color={colors.primary}>• Required</T>
+        {props.label}{' '}
+        <T variant="labelSm" color={props.optional ? colors.onSurfaceVariant : colors.primary}>
+          • {props.optional ? 'Optional' : 'Required'}
+        </T>
       </T>
       <TextInput
         value={props.value}
@@ -527,6 +533,9 @@ export function Field(props: {
         placeholder={props.placeholder}
         placeholderTextColor={colors.outline}
         keyboardType={props.keyboard}
+        secureTextEntry={props.secure}
+        autoCapitalize={props.secure || props.keyboard === 'url' ? 'none' : undefined}
+        autoCorrect={props.secure || props.keyboard === 'url' ? false : undefined}
         accessibilityLabel={props.label}
         style={styles.input}
       />

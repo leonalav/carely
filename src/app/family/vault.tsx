@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { LensScanner } from '@/components/lens-scanner';
 import { T } from '@/components/text';
 import {
   Badge,
@@ -81,6 +82,8 @@ export default function Vault() {
   const [filter, setFilter] = useState<Cat | 'all'>('all');
   const [docs, setDocs] = useState(seedDocs);
   const [uploading, setUploading] = useState(false);
+  const [scanning, setScanning] = useState(false);
+  const [draft, setDraft] = useState<{ title: string; cat: Cat }>({ title: '', cat: 'rx' });
   const [info, sheet] = useInfoSheet();
 
   const shown = docs.filter((d) => filter === 'all' || d.cat === filter);
@@ -163,6 +166,13 @@ export default function Vault() {
       <UploadSheet
         visible={uploading}
         onClose={() => setUploading(false)}
+        draft={draft}
+        setDraft={setDraft}
+        onScan={() => {
+          // iOS shows one modal at a time: close the sheet before opening the camera.
+          setUploading(false);
+          setTimeout(() => setScanning(true), 400);
+        }}
         onSave={(title, cat) => {
           setDocs((d) => [
             { title, cat, meta: 'Just now • PDF • Encrypted', icon: 'description', detail: ['Encrypted Document', 'Document saved in Mrs. Lan’s AES-256 encrypted vault.'] },
@@ -171,6 +181,22 @@ export default function Vault() {
           setTab('vault');
           setFilter('all');
           setUploading(false);
+          setDraft({ title: '', cat: 'rx' });
+        }}
+      />
+      <LensScanner
+        visible={scanning}
+        mode="document"
+        onClose={() => {
+          setScanning(false);
+          setTimeout(() => setUploading(true), 400);
+        }}
+        onDone={(r) => {
+          const c = (r.fields.category ?? '').toLowerCase();
+          const cat: Cat = c.startsWith('lab') ? 'labs' : c.startsWith('insur') ? 'insurance' : 'rx';
+          setDraft({ title: r.value || r.text.slice(0, 40), cat });
+          setScanning(false);
+          setTimeout(() => setUploading(true), 400);
         }}
       />
       {sheet}
@@ -242,15 +268,23 @@ function UploadSheet({
   visible,
   onClose,
   onSave,
+  onScan,
+  draft,
+  setDraft,
 }: {
   visible: boolean;
   onClose: () => void;
   onSave: (title: string, cat: Cat) => void;
+  onScan: () => void;
+  draft: { title: string; cat: Cat };
+  setDraft: (d: { title: string; cat: Cat }) => void;
 }) {
-  const [title, setTitle] = useState('');
-  const [cat, setCat] = useState<Cat>('rx');
+  const { title, cat } = draft;
+  const setTitle = (t: string) => setDraft({ ...draft, title: t });
+  const setCat = (c: Cat) => setDraft({ ...draft, cat: c });
   return (
     <Sheet visible={visible} onClose={onClose} title="Upload to vault">
+      <Button label="Scan with camera" icon="document_scanner" variant="tonal" block onPress={onScan} />
       <Field label="Document title" value={title} onChange={setTitle} placeholder="e.g. ECG Report Dec 2026" />
       <T variant="labelSm" color={colors.onSurfaceVariant}>
         Category
@@ -267,7 +301,6 @@ function UploadSheet({
         disabled={!title.trim()}
         onPress={() => {
           onSave(title.trim(), cat);
-          setTitle('');
         }}
         block
       />

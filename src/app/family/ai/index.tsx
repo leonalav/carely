@@ -1,14 +1,16 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 
 import { AiHeader, AiMessage, AiShell, UserMessage } from '@/components/ai-shell';
 import { Icon } from '@/components/icon';
 import { T } from '@/components/text';
 import { Avatar, Badge, Button, Card, ChipGroup, Chip, Disclaimer, HelpButton, Row, useInfoSheet } from '@/components/ui';
-import { replyTo } from '@/data/ai';
 import { useElder } from '@/data/elder-context';
 import { DISCLAIMER } from '@/data/mock';
+import { VoiceSheet } from '@/components/voice';
+import { stopSpeaking } from '@/lib/speech';
+import { useCarelyChat } from '@/lib/use-carely-chat';
 import { colors, radius, space } from '@/theme/tokens';
 
 /** "Carely AI — Healthcare Agent" home. */
@@ -16,10 +18,9 @@ export default function CarelyAgent() {
   const { active } = useElder();
   const [info, sheet] = useInfoSheet();
   const [voice, setVoice] = useState(false);
+  const [handsFree, setHandsFree] = useState(false);
   const [refill, setRefill] = useState<'idle' | 'ordered'>('idle');
-  const [turns, setTurns] = useState<{ q: string; a: string }[]>([]);
-
-  const ask = (q: string) => setTurns((t) => [...t, { q, a: replyTo(q) }]);
+  const { turns, ask } = useCarelyChat('family');
 
   return (
     <AiShell
@@ -35,20 +36,31 @@ export default function CarelyAgent() {
           }
         />
       }>
-      {voice ? (
+      {handsFree ? (
         <Card tone="primary">
           <Row>
             <Icon name="graphic_eq" size={28} color={colors.onPrimary} />
             <View style={{ flex: 1 }}>
               <T variant="labelMd" color={colors.onPrimary}>
-                Listening in English / Tiếng Việt
+                Voice agent on • English / Tiếng Việt
               </T>
               <T variant="labelSm" color={colors.onPrimary}>
-                Try “Order Mrs. Lan’s meds” or “Book Minh Anh”
+                Answers are read aloud. Try “Order Mrs. Lan’s meds” or “Book Minh Anh”
               </T>
             </View>
           </Row>
-          <Button label="End voice" variant="inverse" small onPress={() => setVoice(false)} />
+          <Row>
+            <Button label="Speak again" icon="mic" variant="inverse" small onPress={() => setVoice(true)} />
+            <Button
+              label="End voice"
+              variant="tonal"
+              small
+              onPress={() => {
+                stopSpeaking();
+                setHandsFree(false);
+              }}
+            />
+          </Row>
         </Card>
       ) : null}
 
@@ -71,14 +83,19 @@ export default function CarelyAgent() {
       </View>
 
       <Row style={{ alignItems: 'stretch' }}>
-        <Card href="/family/ai/scan" style={{ flex: 1 }}>
+        <Card href="/family/ai/scan?open=1" style={{ flex: 1 }}>
           <Icon name="photo_camera" color={colors.primary} />
           <T variant="titleMd">Scan medicine</T>
           <T variant="labelSm" color={colors.onSurfaceVariant}>
             Camera look-up
           </T>
         </Card>
-        <Card onPress={() => setVoice(true)} style={{ flex: 1 }}>
+        <Card
+          onPress={() => {
+            setHandsFree(true);
+            setVoice(true);
+          }}
+          style={{ flex: 1 }}>
           <Icon name="graphic_eq" color={colors.primary} />
           <T variant="titleMd">Voice agent</T>
           <T variant="labelSm" color={colors.onSurfaceVariant}>
@@ -115,8 +132,8 @@ export default function CarelyAgent() {
       {turns.map((t, i) => (
         <View key={i} style={{ gap: space.sm }}>
           <UserMessage>{t.q}</UserMessage>
-          <AiMessage tag="Carely DB">
-            <T>{t.a}</T>
+          <AiMessage tag={t.live ? 'Carely AI' : 'Demo'}>
+            {t.a === null ? <ActivityIndicator color={colors.primary} style={{ alignSelf: 'flex-start' }} /> : <T>{t.a}</T>}
           </AiMessage>
         </View>
       ))}
@@ -129,6 +146,7 @@ export default function CarelyAgent() {
       ) : null}
 
       <Disclaimer>{DISCLAIMER}</Disclaimer>
+      <VoiceSheet visible={voice} onClose={() => setVoice(false)} onResult={(q) => ask(q, { speakReply: true })} title="Voice agent" />
       {sheet}
     </AiShell>
   );

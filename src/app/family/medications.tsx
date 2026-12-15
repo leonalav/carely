@@ -16,6 +16,7 @@ import {
   useInfoSheet,
 } from '@/components/ui';
 import { DISCLAIMER, SUPPORT_LINE } from '@/data/mock';
+import { speak } from '@/lib/speech';
 import { colors } from '@/theme/tokens';
 
 /** "Medication Schedule & Adherence". */
@@ -50,7 +51,7 @@ export default function Medications() {
             </T>
             <T color={colors.onSurfaceVariant}>Verified by Minh Anh & voice log</T>
           </View>
-          <Button label="Scan pill" icon="photo_camera" variant="tonal" small href="/family/ai/scan" />
+          <Button label="Scan pill" icon="photo_camera" variant="tonal" small href="/family/ai/scan?open=1" />
         </Row>
       </Card>
 
@@ -80,9 +81,11 @@ export default function Medications() {
               icon="volume_up"
               variant="neutral"
               style={{ flex: 1 }}
-              onPress={() =>
-                info('Voice reminder sent', 'Mrs. Lan’s device will gently read out her 07:00 PM Atorvastatin reminder in Southern Vietnamese.')
-              }
+              onPress={() => {
+                // Play the reminder here too, so the family hears exactly what Mrs. Lan will hear.
+                speak('Bà Lan ơi, bảy giờ tối rồi, bà nhớ uống một viên Atorvastatin trước khi ngủ nhé.', { slow: true });
+                info('Voice reminder sent', 'Mrs. Lan’s device will gently read out her 07:00 PM Atorvastatin reminder in Southern Vietnamese (playing a preview now).');
+              }}
             />
           </Row>
         ) : null}

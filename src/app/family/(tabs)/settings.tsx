@@ -2,6 +2,8 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
+import { AiConnection } from '@/components/ai-settings';
+import { LensScanner } from '@/components/lens-scanner';
 import { T } from '@/components/text';
 import {
   Avatar,
@@ -37,6 +39,8 @@ export default function Settings() {
   const [draft, setDraft] = useState(profile);
   const [editing, setEditing] = useState(false);
   const [cccd, setCccd] = useState(false);
+  const [cccdNum, setCccdNum] = useState('');
+  const [cccdScan, setCccdScan] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark' | 'system'>('light');
   const [lang, setLang] = useState<'EN' | 'VI'>('EN');
   const [toggles, setToggles] = useState({
@@ -150,6 +154,9 @@ export default function Settings() {
         <Toggle label="Zalo OA backup alerts" hint="Send missed-med alerts via Zalo" value={toggles.zalo} onChange={flip('zalo')} />
       </Card>
 
+      <SectionHeader title="Carely AI" />
+      <AiConnection />
+
       <SectionHeader title="Privacy & security" />
       <Card>
         <Toggle icon="fingerprint" label="Biometric sign-in" hint="Face ID / Touch ID" value={toggles.biometric} onChange={flip('biometric')} />
@@ -189,22 +196,57 @@ export default function Settings() {
           }}
         />
       </Sheet>
-      <CccdSheet visible={cccd} onClose={() => setCccd(false)} />
+      <CccdSheet
+        visible={cccd}
+        onClose={() => setCccd(false)}
+        num={cccdNum}
+        setNum={setCccdNum}
+        onScan={() => {
+          // iOS shows one modal at a time: close the sheet before opening the camera.
+          setCccd(false);
+          setTimeout(() => setCccdScan(true), 400);
+        }}
+      />
+      <LensScanner
+        visible={cccdScan}
+        mode="id-card"
+        onClose={() => {
+          setCccdScan(false);
+          setTimeout(() => setCccd(true), 400);
+        }}
+        onDone={(r) => {
+          setCccdNum(r.value.replace(/\D/g, '').slice(0, 12));
+          setCccdScan(false);
+          setTimeout(() => setCccd(true), 400);
+        }}
+      />
       {sheet}
     </Screen>
   );
 }
 
-function CccdSheet({ visible, onClose }: { visible: boolean; onClose: () => void }) {
-  const [num, setNum] = useState('');
+function CccdSheet({
+  visible,
+  onClose,
+  num,
+  setNum,
+  onScan,
+}: {
+  visible: boolean;
+  onClose: () => void;
+  num: string;
+  setNum: (v: string) => void;
+  onScan: () => void;
+}) {
   const [addr, setAddr] = useState('');
   const valid = /^\d{12}$/.test(num) && addr.trim().length > 0;
   return (
     <Sheet visible={visible} onClose={onClose} title="CCCD eKYC Verification" subtitle="Ministry of Public Security chip-based ID">
+      <Button label="Scan CCCD with camera" icon="document_scanner" variant="tonal" block onPress={onScan} />
       <Field label="12-digit CCCD number" value={num} onChange={(v) => setNum(v.replace(/\D/g, '').slice(0, 12))} keyboard="number-pad" />
       <Field label="Permanent address" value={addr} onChange={setAddr} />
       <Row>
-        <Badge label="Front & back captured" icon="photo_camera" />
+        {num.length === 12 ? <Badge label="Number read" icon="check_circle" /> : <Badge label="Scan or type" icon="photo_camera" tone="neutral" />}
         <Badge label="NFC chip ready" icon="nfc" tone="secondary" />
       </Row>
       <Button label="Verify with VNeID & NFC" disabled={!valid} onPress={onClose} block />

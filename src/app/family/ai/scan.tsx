@@ -1,27 +1,27 @@
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Image, StyleSheet, View } from 'react-native';
 
 import { AiHeader, AiMessage, AiShell, UserMessage } from '@/components/ai-shell';
 import { Icon } from '@/components/icon';
+import { LensScanner, type LensResult } from '@/components/lens-scanner';
 import { T } from '@/components/text';
 import { Badge, Button, Card, Disclaimer, HelpButton, Row, Sheet, useInfoSheet } from '@/components/ui';
 import { DISCLAIMER } from '@/data/mock';
+import { askCarely, useAiConfig } from '@/lib/ai';
 import { colors, radius, space } from '@/theme/tokens';
 
-const samples = [
+/** Mrs. Lan's own prescriptions, so a scan can be matched to her schedule. */
+const known = [
   {
-    title: 'AMLODIPINE 5mg',
-    sub: 'STADA • 30 tablets',
-    tag: 'Photo • Amlodipine 5mg',
-    name: 'Amlodipine 5mg (STADA)',
+    match: /amlodipin/i,
+    name: 'Amlodipine 5mg',
     answer: 'for blood pressure control. It matches Mrs. Lan’s Cho Ray prescription and has no interactions with her Metformin 500mg.',
     dose: '1 tab • 07:00 PM',
     withFood: 'After dinner',
   },
   {
-    title: 'METFORMIN 500mg',
-    sub: 'Glucophage • 60 tabs',
-    tag: 'Photo • Metformin 500mg',
+    match: /metformin|glucophage/i,
     name: 'Metformin 500mg',
     answer: 'for blood sugar management. Mrs. Lan takes 1 tablet at 08:00 AM and 06:00 PM with meals.',
     dose: '1 tab • 08:00 / 18:00',
@@ -29,28 +29,58 @@ const samples = [
   },
 ];
 
-/**
- * "Carely AI — Medication Look-Up".
- * The camera frame is simulated; wire in expo-camera to capture a real photo.
- */
+type Turn = { q: string; a: string | null };
+
+/** "Carely AI — Medication Look-Up": real camera with Lens-style text selection. */
 export default function MedLookup() {
-  const [i, setI] = useState(0);
+  const params = useLocalSearchParams<{ open?: string }>();
+  const { configured } = useAiConfig();
+  const [scanning, setScanning] = useState(params.open === '1');
+  const [scan, setScan] = useState<LensResult | null>(null);
+  const [turns, setTurns] = useState<Turn[]>([]);
   const [scheduled, setScheduled] = useState(false);
   const [order, setOrder] = useState<'idle' | 'confirm' | 'done'>('idle');
-  const [followUps, setFollowUps] = useState<string[]>([]);
   const [info, sheet] = useInfoSheet();
-  const s = samples[i];
+  const med = scan ? known.find((k) => k.match.test(`${scan.value} ${scan.text}`)) : undefined;
 
-  const snap = () => {
-    setI((n) => (n + 1) % samples.length);
+  /** Ask the AI, keeping the scan and earlier turns as context. */
+  const ask = async (q: string, base: Turn[], r: LensResult | null = scan) => {
+    const next = [...base, { q, a: null }];
+    setTurns(next);
+    let a: string;
+    if (configured && r && !r.demo) {
+      try {
+        const history = next.flatMap((t, i) => [
+          { role: 'user' as const, content: i === 0 ? `[Camera scan of a medicine label. Selected text: "${r.text}". Fields: ${JSON.stringify(r.fields)}]\n${t.q}` : t.q },
+          ...(t.a ? [{ role: 'assistant' as const, content: t.a }] : []),
+        ]);
+        a = await askCarely(history);
+      } catch (e) {
+        a = `Sorry, I couldn’t reach Carely AI (${(e as Error).message}).`;
+      }
+    } else {
+      const m = r ? known.find((k) => k.match.test(`${r.value} ${r.text}`)) : undefined;
+      a = m
+        ? `This is ${m.name} ${m.answer}`
+        : 'Checked against Mrs. Lan’s care plan: take with a full glass of water after food, and avoid grapefruit juice.';
+    }
+    setTurns((cur) => cur.map((t, i) => (i === next.length - 1 ? { ...t, a } : t)));
+  };
+
+  const onScanned = (r: LensResult) => {
+    setScanning(false);
+    setScan(r);
     setScheduled(false);
+    setOrder('idle');
+    ask(`What is ${r.value || 'this medicine'} and can Mrs. Lan take it tonight?`, [], r);
   };
 
   return (
     <AiShell
       active="scan"
       placeholder="Ask about this pill..."
-      onSend={(q) => setFollowUps((f) => [...f, q])}
+      onSend={(q) => ask(q, turns)}
+      onCamera={() => setScanning(true)}
       header={
         <AiHeader
           back
@@ -59,7 +89,10 @@ export default function MedLookup() {
             <HelpButton
               compact
               onPress={() =>
-                info('24/7 Carely AI Support', `Point your camera at any pill box or blister pack to verify dosage against Mrs. Lan’s Carely prescriptions. ${DISCLAIMER}`)
+                info(
+                  'How scanning works',
+                  `Point the camera at the box or blister pack. Carely reads the text live, draws a box around each line and auto-selects the medicine name. Tap boxes to change the selection. ${DISCLAIMER}`,
+                )
               }
             />
           }
@@ -71,80 +104,89 @@ export default function MedLookup() {
             <Icon name="photo_camera" size={18} color={colors.primary} />
             <T variant="titleMd">Camera capture</T>
           </Row>
-          <Badge label="Matched" icon="check_circle" />
+          {scan ? <Badge label={med ? 'Matched Rx' : scan.demo ? 'Demo' : 'Read'} icon="check_circle" tone={med ? 'success' : 'secondary'} /> : null}
         </Row>
-        <View style={styles.viewfinder} accessibilityLabel={`Captured photo of ${s.title}`}>
-          <View style={styles.box}>
-            <View style={styles.boxStripe} />
-            <View style={{ flex: 1, padding: space.sm, gap: 2 }}>
-              <T variant="labelLg">{s.title}</T>
-              <T variant="labelSm" color={colors.onSurfaceVariant}>
-                {s.sub}
-              </T>
-              <Badge label="Rx • BP Control" tone="secondary" />
-            </View>
+        {scan?.photoUri ? (
+          <Image source={{ uri: scan.photoUri }} style={styles.photo} accessibilityLabel={`Photo of ${scan.value}`} />
+        ) : (
+          <View style={styles.empty}>
+            <Icon name="document_scanner" size={40} color={colors.inversePrimary} />
+            <T variant="labelMd" color={colors.surfaceLowest} center>
+              Scan a pill box, blister pack or prescription
+            </T>
           </View>
-          {(['tl', 'tr', 'bl', 'br'] as const).map((c) => (
-            <View key={c} style={[styles.corner, cornerPos[c]]} />
-          ))}
-        </View>
-        <Row>
-          <Button label="Snap" icon="camera" style={{ flex: 1 }} onPress={snap} />
-          <Button label="Gallery" icon="photo_library" variant="neutral" style={{ flex: 1 }} onPress={snap} />
-        </Row>
+        )}
+        {scan ? (
+          <View style={styles.selection}>
+            <Icon name="text_fields" size={16} color={colors.primary} />
+            <T variant="labelMd" style={{ flex: 1 }} numberOfLines={2}>
+              {scan.text || scan.value}
+            </T>
+          </View>
+        ) : null}
+        <Button label={scan ? 'Scan another' : 'Open camera'} icon="photo_camera" block onPress={() => setScanning(true)} />
+        {!configured ? (
+          <T variant="labelSm" color={colors.onSurfaceVariant}>
+            Live text reading needs an AI endpoint (Family → Settings → AI connection). Without one you can still open the camera and use a demo result.
+          </T>
+        ) : null}
       </Card>
 
-      <UserMessage tag={s.tag}>What is this medicine and can Mrs. Lan take it tonight?</UserMessage>
-      <AiMessage tag="Safe">
-        <T>
-          This is <T variant="labelLg">{s.name}</T> {s.answer}
-        </T>
-        <Card tone="low" padding={space.sm}>
-          <Row style={{ justifyContent: 'space-around' }}>
-            <View>
-              <T variant="labelSm" color={colors.onSurfaceVariant}>
-                Dosage
-              </T>
-              <T variant="labelMd">{s.dose}</T>
-            </View>
-            <View>
-              <T variant="labelSm" color={colors.onSurfaceVariant}>
-                Take with
-              </T>
-              <T variant="labelMd">{s.withFood}</T>
-            </View>
-          </Row>
-        </Card>
-        <View style={{ gap: space.sm }}>
-          <Button
-            label={scheduled ? 'Added to schedule' : 'Add to schedule'}
-            icon={scheduled ? 'check' : undefined}
-            variant="tonal"
-            block
-            onPress={() => setScheduled(true)}
-          />
-          <Button
-            label={order === 'done' ? 'Ordered • 45m' : 'Order refill (85k₫)'}
-            block
-            disabled={order === 'done'}
-            onPress={() => setOrder('confirm')}
-          />
-        </View>
-      </AiMessage>
-
-      {followUps.map((q, n) => (
+      {turns.map((t, n) => (
         <View key={n} style={{ gap: space.md }}>
-          <UserMessage>{q}</UserMessage>
-          <AiMessage>
-            <T>Checked against Mrs. Lan’s care plan: take with a full glass of water after food, and avoid grapefruit juice.</T>
+          <UserMessage tag={n === 0 && scan ? `Photo • ${scan.value}` : undefined}>{t.q}</UserMessage>
+          <AiMessage tag={n === 0 && med ? 'Safe' : undefined}>
+            {t.a === null ? (
+              <Row gap={space.sm}>
+                <ActivityIndicator color={colors.primary} />
+                <T color={colors.onSurfaceVariant}>Checking Mrs. Lan’s prescriptions…</T>
+              </Row>
+            ) : (
+              <T>{t.a}</T>
+            )}
+            {n === 0 && t.a !== null && med ? (
+              <>
+                <Card tone="low" padding={space.sm}>
+                  <Row style={{ justifyContent: 'space-around' }}>
+                    <View>
+                      <T variant="labelSm" color={colors.onSurfaceVariant}>
+                        Dosage
+                      </T>
+                      <T variant="labelMd">{med.dose}</T>
+                    </View>
+                    <View>
+                      <T variant="labelSm" color={colors.onSurfaceVariant}>
+                        Take with
+                      </T>
+                      <T variant="labelMd">{med.withFood}</T>
+                    </View>
+                  </Row>
+                </Card>
+                <Button
+                  label={scheduled ? 'Added to schedule' : 'Add to schedule'}
+                  icon={scheduled ? 'check' : undefined}
+                  variant="tonal"
+                  block
+                  onPress={() => setScheduled(true)}
+                />
+                <Button
+                  label={order === 'done' ? 'Ordered • 45m' : 'Order refill (85k₫)'}
+                  block
+                  disabled={order === 'done'}
+                  onPress={() => setOrder('confirm')}
+                />
+              </>
+            ) : null}
           </AiMessage>
         </View>
       ))}
 
       <Disclaimer>{DISCLAIMER}</Disclaimer>
 
+      <LensScanner visible={scanning} mode="medicine" onClose={() => setScanning(false)} onDone={onScanned} />
+
       <Sheet visible={order === 'confirm'} onClose={() => setOrder('idle')} title="Confirm Long Chau order">
-        <T color={colors.onSurfaceVariant}>Order {s.name} (30 tablets) for Mrs. Lan at 85,000₫? Delivery ETA 45 minutes.</T>
+        <T color={colors.onSurfaceVariant}>Order {med?.name ?? scan?.value} (30 tablets) for Mrs. Lan at 85,000₫? Delivery ETA 45 minutes.</T>
         <Row>
           <Button label="Cancel" variant="neutral" style={{ flex: 1 }} onPress={() => setOrder('idle')} />
           <Button label="Confirm order" style={{ flex: 1 }} onPress={() => setOrder('done')} />
@@ -155,29 +197,23 @@ export default function MedLookup() {
   );
 }
 
-const cornerPos = {
-  tl: { top: 12, left: 12, borderTopWidth: 3, borderLeftWidth: 3 },
-  tr: { top: 12, right: 12, borderTopWidth: 3, borderRightWidth: 3 },
-  bl: { bottom: 12, left: 12, borderBottomWidth: 3, borderLeftWidth: 3 },
-  br: { bottom: 12, right: 12, borderBottomWidth: 3, borderRightWidth: 3 },
-};
-
 const styles = StyleSheet.create({
-  viewfinder: {
+  photo: { height: 180, borderRadius: radius.md, backgroundColor: colors.onSurface },
+  empty: {
     height: 150,
     borderRadius: radius.md,
     backgroundColor: colors.onSurface,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: space.sm,
+    padding: space.md,
   },
-  box: {
-    width: '70%',
-    height: 96,
+  selection: {
     flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.xs,
+    padding: space.sm,
     borderRadius: radius.base,
-    overflow: 'hidden',
-    backgroundColor: colors.surfaceLowest,
+    backgroundColor: 'rgba(126,217,162,0.35)',
   },
-  boxStripe: { width: 40, backgroundColor: colors.primaryContainer },
-  corner: { position: 'absolute', width: 18, height: 18, borderColor: colors.inversePrimary },
 });
