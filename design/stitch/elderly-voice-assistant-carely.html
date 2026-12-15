@@ -1,0 +1,370 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elderly Voice Assistant — Carely</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82663284c775eef7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#157A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C1FFD5',
+        'on-success-container': '#003920',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005F39',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#157A4C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#456650',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1E6CB',
+        'light-on-secondary-container': '#163724',
+        'light-tertiary': '#8B383E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A94F55',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F6FBF4',
+        'light-on-background': '#181D19',
+        'light-surface': '#F6FBF4',
+        'light-surface-dim': '#D7DBD5',
+        'light-surface-bright': '#F6FBF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EE',
+        'light-surface-container': '#EBEFE9',
+        'light-surface-container-high': '#E5E9E3',
+        'light-surface-container-highest': '#DFE4DD',
+        'light-on-surface': '#181D19',
+        'light-surface-variant': '#DAE6DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BEC9BF',
+        'light-inverse-surface': '#2D322D',
+        'light-inverse-on-surface': '#EDF2EB',
+        'light-inverse-primary': '#7ED9A2',
+        'dark-primary': '#7ED9A2',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#157A4C',
+        'dark-on-primary-container': '#A9FFC8',
+        'dark-secondary': '#ABCFB5',
+        'dark-on-secondary': '#163724',
+        'dark-secondary-container': '#2F503C',
+        'dark-on-secondary-container': '#9DC1A7',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5D151E',
+        'dark-tertiary-container': '#A94F55',
+        'dark-on-tertiary-container': '#FFE8E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101511',
+        'dark-on-background': '#DFE4DD',
+        'dark-surface': '#101511',
+        'dark-surface-dim': '#101511',
+        'dark-surface-bright': '#353A36',
+        'dark-surface-container-lowest': '#0A0F0C',
+        'dark-surface-container-low': '#181D19',
+        'dark-surface-container': '#1C211D',
+        'dark-surface-container-high': '#262B27',
+        'dark-surface-container-highest': '#313632',
+        'dark-on-surface': '#DFE4DD',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BF',
+        'dark-outline': '#88948A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#DFE4DD',
+        'dark-inverse-on-surface': '#2D322D',
+        'dark-inverse-primary': '#006D41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html { scroll-padding-top: 92px; scroll-padding-bottom: 92px; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #005F39;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col">
+
+    <!-- Top Senior Header: Back, Title & Help -->
+    <header class="sticky top-0 z-20 px-page-margin pt-gutter-lg pb-gutter-md bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../elderly-home/ElderlyHome.html" aria-label="Back to Home" class="w-14 h-14 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center shrink-0 hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Voice &amp; Listen</h1>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Southern Vietnamese ready</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="openVoiceSheet(&#39;help&#39;)" class="inline-flex flex-col items-center justify-center min-h-[56px] min-w-[56px] px-gutter-sm py-gutter-xs rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label shrink-0">
+        <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">help</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Help</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- 1. Large Tap-to-Speak Microphone Hero -->
+      <section aria-label="Voice assistant microphone" class="bg-light-surface-container-lowest border-2 border-light-primary rounded-xl p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+        <button id="mic-btn" type="button" onclick="toggleListening(this)" class="w-24 h-24 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center hover:bg-light-primary-container transition-colors duration-state-change" aria-label="Tap to speak in Vietnamese">
+          <span class="material-symbols-outlined text-[42px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">mic</span>
+        </button>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="mic-status-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Tap to speak</h2>
+          <p id="mic-status-sub" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">Speak naturally. Carely listens at your pace.</p>
+        </div>
+
+        <!-- Spoken Exchange Card -->
+        <div class="w-full bg-light-surface-container-low rounded-lg p-gutter-md text-left flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">record_voice_over</span>
+              <span>Mrs. Lan asked</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Just now</span>
+          </div>
+          <p id="transcript-user" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface text-pretty">“Nhắc tôi uống thuốc buổi tối lúc 7 giờ.”</p>
+          <div class="border-t border-light-outline-variant pt-gutter-sm flex flex-col gap-gutter-sm">
+            <p id="transcript-reply" data-design-text-token="body-lg" class="font-body text-body-lg text-light-primary text-pretty">“Vâng ạ, tôi đã đặt nhắc nhở uống thuốc huyết áp lúc 19:00 tối nay cho bà Lan.”</p>
+            <button type="button" onclick="openVoiceSheet(&#39;read-aloud&#39;)" class="w-full min-h-[56px] rounded-full bg-light-secondary-container text-light-on-secondary-container font-label inline-flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volume_up</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Read reply aloud</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. One-Tap Vietnamese Voice Prompts -->
+      <section aria-label="Quick voice commands" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Try saying or tapping</h2>
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <button type="button" onclick="runPrompt(&#39;“Gọi video cho con trai Minh”&#39;, &#39;“Đang kết nối cuộc gọi video với anh Minh. Xin bà Lan chờ một chút ạ.”&#39;)" class="min-h-[56px] px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-left flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">“Gọi con trai Minh”</span>
+            <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">video_call</span>
+          </button>
+
+          <button type="button" onclick="runPrompt(&#39;“Hôm nay mấy giờ Minh Anh tới?”&#39;, &#39;“Cô Minh Anh sẽ tới nhà lúc 09:00 sáng và đưa bà đi khám Chợ Rẫy lúc 10:30 ạ.”&#39;)" class="min-h-[56px] px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-left flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">“Mấy giờ Minh Anh tới?”</span>
+            <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">schedule</span>
+          </button>
+
+          <button type="button" onclick="runPrompt(&#39;“Đọc tin nhắn mới của gia đình”&#39;, &#39;“Anh Minh nhắn: Mẹ ơi, cuối tuần này cả nhà qua thăm mẹ nhé!”&#39;)" class="min-h-[56px] px-gutter-md py-gutter-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-left flex items-center justify-between gap-gutter-sm hover:bg-light-surface-container-low">
+            <span data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface">“Đọc tin nhắn gia đình”</span>
+            <span class="material-symbols-outlined text-[24px] text-light-primary shrink-0" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Radio, Music & Meditation -->
+      <section aria-label="Listen to radio and music" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Radio &amp; calm audio</h2>
+
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-12 h-12 rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]" aria-hidden="true">radio</span>
+              </div>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">VOV Morning News</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Clear Vietnamese radio</p>
+              </div>
+            </div>
+            <button type="button" onclick="toggleAudio(this)" class="min-h-[56px] min-w-[96px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label inline-flex items-center justify-center gap-gutter-xs shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Play</span>
+            </button>
+          </li>
+
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-12 h-12 rounded-lg bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]" aria-hidden="true">spa</span>
+              </div>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Buddhist Meditation</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">15 min peaceful chant</p>
+              </div>
+            </div>
+            <button type="button" onclick="toggleAudio(this)" class="min-h-[56px] min-w-[96px] px-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-label inline-flex items-center justify-center gap-gutter-xs shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Play</span>
+            </button>
+          </li>
+
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div class="w-12 h-12 rounded-lg bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[26px]" aria-hidden="true">music_note</span>
+              </div>
+              <div class="min-w-0">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Trinh Cong Son Classics</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Soft acoustic playlist</p>
+              </div>
+            </div>
+            <button type="button" onclick="toggleAudio(this)" class="min-h-[56px] min-w-[96px] px-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-label inline-flex items-center justify-center gap-gutter-xs shrink-0">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Play</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Minimal Senior Bottom Navigation (Shell Parity with ElderlyHome) -->
+    <nav aria-label="Senior navigation" class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-sm grid grid-cols-3 gap-gutter-sm">
+      <a href="../elderly-home/ElderlyHome.html" class="min-h-[64px] flex flex-col items-center justify-center py-gutter-xs rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+      </a>
+      <a href="../elderly-album/FamilyAlbum.html" class="min-h-[64px] flex flex-col items-center justify-center py-gutter-xs rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[26px]" aria-hidden="true">photo_library</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Family</span>
+      </a>
+      <a href="ElderlyVoice.html" aria-current="page" class="min-h-[64px] flex flex-col items-center justify-center py-gutter-xs rounded-lg bg-light-secondary-container text-light-on-secondary-container">
+        <span class="material-symbols-outlined text-[26px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">headphones</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Listen</span>
+      </a>
+    </nav>
+
+    <!-- Sheet Modal -->
+    <div id="voice-sheet" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-30 bg-light-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-light-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 id="vs-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Help</h3>
+          <button type="button" onclick="closeVoiceSheet()" aria-label="Close panel" class="w-14 h-14 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="vs-body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant"></p>
+        <button type="button" onclick="closeVoiceSheet()" class="w-full min-h-[56px] rounded-full bg-light-primary text-light-on-primary font-label">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Done</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let listening = false;
+    function toggleListening(btn) {
+      listening = !listening;
+      document.getElementById('mic-status-title').textContent = listening ? 'Listening now...' : 'Tap to speak';
+      document.getElementById('mic-status-sub').textContent = listening ? 'Speak in Vietnamese. Tap again when finished.' : 'Speak naturally. Carely listens at your pace.';
+      btn.classList.toggle('bg-light-tertiary', listening);
+      btn.classList.toggle('bg-light-primary', !listening);
+    }
+    function runPrompt(userText, replyText) {
+      document.getElementById('transcript-user').textContent = userText;
+      document.getElementById('transcript-reply').textContent = replyText;
+    }
+    function toggleAudio(btn) {
+      const isPlaying = btn.textContent.includes('Playing');
+      btn.innerHTML = isPlaying
+        ? '<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: \'FILL\' 1;" aria-hidden="true">play_arrow</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Play</span>'
+        : '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">pause</span><span data-design-text-token="label-lg" class="font-label text-label-lg">Playing</span>';
+    }
+    function openVoiceSheet(key) {
+      const data = {
+        'read-aloud': ['Reading Reply Aloud', 'Speaking slowly in clear Southern Vietnamese: “Vâng ạ, tôi đã đặt nhắc nhở uống thuốc huyết áp lúc 19:00 tối nay.”'],
+        'help': ['24/7 Carely Support', 'Tap the green microphone button and speak, or call your son Minh or Carely hotline 1900 6868 anytime.']
+      };
+      const [t, b] = data[key] || ['Carely', 'Ready.'];
+      document.getElementById('vs-title').textContent = t;
+      document.getElementById('vs-body').textContent = b;
+      document.getElementById('voice-sheet').hidden = false;
+    }
+    function closeVoiceSheet() {
+      document.getElementById('voice-sheet').hidden = true;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallet &amp; Split-Pay — Carely</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82663284c775eef7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#157A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C1FFD5',
+        'on-success-container': '#003920',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005F39',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#157A4C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#456650',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1E6CB',
+        'light-on-secondary-container': '#163724',
+        'light-tertiary': '#8B383E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A94F55',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F6FBF4',
+        'light-on-background': '#181D19',
+        'light-surface': '#F6FBF4',
+        'light-surface-dim': '#D7DBD5',
+        'light-surface-bright': '#F6FBF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EE',
+        'light-surface-container': '#EBEFE9',
+        'light-surface-container-high': '#E5E9E3',
+        'light-surface-container-highest': '#DFE4DD',
+        'light-on-surface': '#181D19',
+        'light-surface-variant': '#DAE6DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BEC9BF',
+        'light-inverse-surface': '#2D322D',
+        'light-inverse-on-surface': '#EDF2EB',
+        'light-inverse-primary': '#7ED9A2',
+        'dark-primary': '#7ED9A2',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#157A4C',
+        'dark-on-primary-container': '#A9FFC8',
+        'dark-secondary': '#ABCFB5',
+        'dark-on-secondary': '#163724',
+        'dark-secondary-container': '#2F503C',
+        'dark-on-secondary-container': '#9DC1A7',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5D151E',
+        'dark-tertiary-container': '#A94F55',
+        'dark-on-tertiary-container': '#FFE8E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101511',
+        'dark-on-background': '#DFE4DD',
+        'dark-surface': '#101511',
+        'dark-surface-dim': '#101511',
+        'dark-surface-bright': '#353A36',
+        'dark-surface-container-lowest': '#0A0F0C',
+        'dark-surface-container-low': '#181D19',
+        'dark-surface-container': '#1C211D',
+        'dark-surface-container-high': '#262B27',
+        'dark-surface-container-highest': '#313632',
+        'dark-on-surface': '#DFE4DD',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BF',
+        'dark-outline': '#88948A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#DFE4DD',
+        'dark-inverse-on-surface': '#2D322D',
+        'dark-inverse-primary': '#006D41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html { scroll-padding-top: 84px; scroll-padding-bottom: 84px; }
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #005F39;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 px-gutter-md pt-gutter-lg pb-gutter-md bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../family-home/FamilyHome.html" aria-label="Back to Family Home" class="w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface truncate">Wallet &amp; Split-Pay</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary truncate">Family care fund • Mrs. Lan</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="openWalletSheet(&#39;help&#39;)" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">
+        <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">help</span>
+        <span>Help</span>
+      </button>
+    </header>
+
+    <!-- Main Wallet Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+
+      <!-- 1. Family Care Wallet Hero -->
+      <section aria-label="Family care balance" class="bg-light-primary text-light-on-primary rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="min-w-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-90">Family Care Wallet balance</span>
+            <p data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile font-mono tabular-nums mt-0.5">2,450,000₫</p>
+          </div>
+          <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">call_split</span>
+            <span>Auto-split on</span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="openWalletSheet(&#39;topup&#39;)" class="min-h-[48px] rounded-full bg-light-surface-container-lowest text-light-primary font-label text-label-md inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Top up</span>
+          </button>
+          <a href="../family-booking/CaregiverBooking.html" class="min-h-[48px] rounded-full bg-light-surface-container-lowest/15 border border-light-on-primary/30 text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_add_on</span>
+            <span>Book care</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. Sibling Split-Pay Rules -->
+      <section aria-label="Sibling split-pay rules" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sibling split-pay</h2>
+          <button type="button" onclick="openWalletSheet(&#39;split&#39;)" class="min-h-[48px] inline-flex items-center font-label text-label-md text-light-primary">
+            Edit split
+          </button>
+        </div>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Nguyen Hoang Minh (You)</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-primary tabular-nums">60%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container overflow-hidden flex">
+            <div class="bg-light-primary h-full" style="width: 60%;"></div>
+            <div class="bg-light-secondary-container h-full" style="width: 40%;"></div>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Nguyen Thu Trang (Sister)</span>
+            <span data-design-text-token="label-md" class="font-mono text-label-md text-light-on-surface-variant tabular-nums">40%</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Linked Payment Methods -->
+      <section aria-label="Payment methods" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Payment methods</h2>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-md bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center font-title text-label-md shrink-0">MoMo</div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">MoMo Wallet</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">•••• 812 • Auto-pay enabled</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-xs py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span>Primary</span>
+            </span>
+          </li>
+
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-title text-label-md shrink-0">VCB</div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Vietcombank</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">•••• 4019 • Napas / VietQR</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Backup</span>
+          </li>
+
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-md bg-light-surface-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+              </div>
+              <div class="min-w-0">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Carely Monthly Plan</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">12h remaining this cycle</p>
+              </div>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Active</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Recent Invoices -->
+      <section aria-label="Recent care invoices" class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recent invoices</h2>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4h Half-day • Minh Anh</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Today • 336k Minh / 224k Trang</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">560,000₫</p>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 font-label text-label-sm text-warning">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">schedule</span>
+                <span>Pending</span>
+              </span>
+            </div>
+          </li>
+
+          <li class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Long Chau Pharmacy</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Yesterday • Paid via MoMo</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p data-design-text-token="title-md" class="font-mono text-title-md text-light-on-surface tabular-nums">85,000₫</p>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                <span>Paid</span>
+              </span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Family Bottom Navigation -->
+    <nav aria-label="Family navigation" class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-5 gap-gutter-xs">
+      <a href="../family-home/FamilyHome.html" class="min-h-[48px] flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../family-booking/CaregiverBooking.html" class="min-h-[48px] flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_add_on</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Book</span>
+      </a>
+      <a href="../family-health/HealthHub.html" class="min-h-[48px] flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Health</span>
+      </a>
+      <a href="../family-hub/FamilyHub.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">family_restroom</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Family</span>
+      </a>
+      <a href="../family-settings/Settings.html" class="min-h-[48px] flex flex-col items-center justify-center py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Wallet Sheet -->
+    <div id="wallet-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="wallet-sheet-title" class="fixed inset-0 z-30 bg-light-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-light-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div>
+            <h3 id="wallet-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Wallet</h3>
+            <p id="wallet-sheet-sub" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+          </div>
+          <button type="button" onclick="closeWalletSheet()" aria-label="Close" class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div id="wallet-sheet-body" class="flex flex-col gap-gutter-sm"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function openWalletSheet(kind) {
+      var title = document.getElementById('wallet-sheet-title');
+      var sub = document.getElementById('wallet-sheet-sub');
+      var body = document.getElementById('wallet-sheet-body');
+      if (kind === 'topup') {
+        title.textContent = 'Confirm wallet top-up';
+        sub.textContent = 'Add funds to Mrs. Lan’s care wallet';
+        body.innerHTML =
+          '<div class="bg-light-surface-container-low rounded-lg p-gutter-md flex flex-col gap-1 font-body text-body-md">' +
+          '<p><strong class="text-light-on-surface">Amount:</strong> <span class="font-mono tabular-nums">1,000,000₫</span></p>' +
+          '<p><strong class="text-light-on-surface">Source:</strong> MoMo Wallet •••• 812</p>' +
+          '<p class="text-light-on-surface-variant text-label-sm">Unused balance is refundable anytime with 0₫ fee.</p></div>' +
+          '<div class="grid grid-cols-2 gap-gutter-sm">' +
+          '<button type="button" onclick="closeWalletSheet()" class="min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Cancel</button>' +
+          '<button type="button" onclick="closeWalletSheet()" class="min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Confirm top-up</button></div>';
+      } else if (kind === 'split') {
+        title.textContent = 'Edit sibling split-pay';
+        sub.textContent = 'Automatically divides approved care invoices';
+        body.innerHTML =
+          '<label class="flex flex-col gap-1"><span class="font-label text-label-sm">Minh share (%)</span><input type="number" value="60" min="0" max="100" class="min-h-[48px] rounded-md border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm font-mono text-body-md"></label>' +
+          '<label class="flex flex-col gap-1"><span class="font-label text-label-sm">Trang share (%)</span><input type="number" value="40" min="0" max="100" class="min-h-[48px] rounded-md border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm font-mono text-body-md"></label>' +
+          '<div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">' +
+          '<button type="button" onclick="closeWalletSheet()" class="min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md">Cancel</button>' +
+          '<button type="button" onclick="closeWalletSheet()" class="min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Save split</button></div>';
+      } else {
+        title.textContent = 'Wallet & Split-Pay Help';
+        sub.textContent = 'Billing, receipts & refunds';
+        body.innerHTML =
+          '<p class="font-body text-body-md text-light-on-surface-variant">Split-pay charges each sibling’s linked MoMo or Vietcombank account only after a shift is checked out or an order is confirmed.</p>' +
+          '<button type="button" onclick="closeWalletSheet()" class="min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Close</button>';
+      }
+      document.getElementById('wallet-sheet').hidden = false;
+    }
+    function closeWalletSheet() {
+      document.getElementById('wallet-sheet').hidden = true;
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document Vault &amp; Care Plan — Carely</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82663284c775eef7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#157A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C1FFD5',
+        'on-success-container': '#003920',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005F39',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#157A4C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#456650',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1E6CB',
+        'light-on-secondary-container': '#163724',
+        'light-tertiary': '#8B383E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A94F55',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F6FBF4',
+        'light-on-background': '#181D19',
+        'light-surface': '#F6FBF4',
+        'light-surface-dim': '#D7DBD5',
+        'light-surface-bright': '#F6FBF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EE',
+        'light-surface-container': '#EBEFE9',
+        'light-surface-container-high': '#E5E9E3',
+        'light-surface-container-highest': '#DFE4DD',
+        'light-on-surface': '#181D19',
+        'light-surface-variant': '#DAE6DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BEC9BF',
+        'light-inverse-surface': '#2D322D',
+        'light-inverse-on-surface': '#EDF2EB',
+        'light-inverse-primary': '#7ED9A2',
+        'dark-primary': '#7ED9A2',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#157A4C',
+        'dark-on-primary-container': '#A9FFC8',
+        'dark-secondary': '#ABCFB5',
+        'dark-on-secondary': '#163724',
+        'dark-secondary-container': '#2F503C',
+        'dark-on-secondary-container': '#9DC1A7',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5D151E',
+        'dark-tertiary-container': '#A94F55',
+        'dark-on-tertiary-container': '#FFE8E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101511',
+        'dark-on-background': '#DFE4DD',
+        'dark-surface': '#101511',
+        'dark-surface-dim': '#101511',
+        'dark-surface-bright': '#353A36',
+        'dark-surface-container-lowest': '#0A0F0C',
+        'dark-surface-container-low': '#181D19',
+        'dark-surface-container': '#1C211D',
+        'dark-surface-container-high': '#262B27',
+        'dark-surface-container-highest': '#313632',
+        'dark-on-surface': '#DFE4DD',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BF',
+        'dark-outline': '#88948A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#DFE4DD',
+        'dark-inverse-on-surface': '#2D322D',
+        'dark-inverse-primary': '#006D41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html { scroll-padding-top: 84px; scroll-padding-bottom: 84px; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #005F39;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col">
+
+    <!-- Contextual Task-Flow Header -->
+    <header class="sticky top-0 z-20 px-gutter-md pt-gutter-lg pb-gutter-md bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../family-home/FamilyHome.html" aria-label="Back to Family Home" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Vault &amp; care plan</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Mrs. Lan (76) • Shared records</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" onclick="openUploadModal()" aria-label="Upload document" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+        </button>
+        <button type="button" onclick="openVaultSheet(&#39;help&#39;)" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">help</span>
+          <span>Help</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md pb-gutter-xl flex flex-col gap-gutter-md">
+
+      <!-- Tab Switcher: Document Vault vs. Care Plan -->
+      <section aria-label="Vault or care plan">
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full">
+          <div role="tablist" aria-label="Records section" class="grid grid-cols-2 gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container">
+            <button role="tab" type="button" id="tab-vault" aria-selected="true" onclick="setSectionTab(&#39;vault&#39;)" class="min-h-[48px] px-gutter-sm py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-primary font-label">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Document vault</span>
+            </button>
+            <button role="tab" type="button" id="tab-careplan" aria-selected="false" onclick="setSectionTab(&#39;careplan&#39;)" class="min-h-[48px] px-gutter-sm py-gutter-sm rounded-md text-light-on-surface-variant font-label">
+              <span data-design-text-token="label-md" class="font-label text-label-md">Care plan</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: DOCUMENT VAULT -->
+      <div id="panel-vault" class="flex flex-col gap-gutter-md">
+
+        <!-- Security & Sharing Banner -->
+        <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Encrypted • Shared with Dr. Tuan &amp; Minh Anh</span>
+          </div>
+          <button type="button" onclick="openVaultSheet(&#39;access&#39;)" data-design-text-token="label-sm" class="min-h-[48px] px-gutter-sm font-label text-label-sm text-light-primary whitespace-nowrap">Access</button>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div role="group" aria-label="Document categories" class="flex flex-wrap gap-gutter-xs">
+          <button type="button" data-cat="all" onclick="filterDocs(&#39;all&#39;)" class="doc-chip min-h-[48px] px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">All (5)</button>
+          <button type="button" data-cat="rx" onclick="filterDocs(&#39;rx&#39;)" class="doc-chip min-h-[48px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Prescriptions</button>
+          <button type="button" data-cat="labs" onclick="filterDocs(&#39;labs&#39;)" class="doc-chip min-h-[48px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">Test results</button>
+          <button type="button" data-cat="insurance" onclick="filterDocs(&#39;insurance&#39;)" class="doc-chip min-h-[48px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">BHYT &amp; Insurance</button>
+          <button type="button" data-cat="id" onclick="filterDocs(&#39;id&#39;)" class="doc-chip min-h-[48px] px-gutter-md py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-sm">IDs</button>
+        </div>
+
+        <!-- Document List -->
+        <section aria-label="Stored documents" id="doc-list" class="flex flex-col gap-gutter-sm">
+
+          <!-- Doc 1: Prescription -->
+          <article data-cat="rx" class="doc-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">prescriptions</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Cho Ray Cardiology Rx</h2>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Dec 08, 2026 • PDF • 1.2 MB</p>
+              </div>
+            </div>
+            <button type="button" onclick="openVaultSheet(&#39;rx&#39;)" class="px-gutter-md py-gutter-xs min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">View</span>
+            </button>
+          </article>
+
+          <!-- Doc 2: Lab Result -->
+          <article data-cat="labs" class="doc-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">biotech</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Blood Sugar &amp; Lipid Panel</h2>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Dec 02, 2026 • PDF • 840 KB</p>
+              </div>
+            </div>
+            <button type="button" onclick="openVaultSheet(&#39;labs&#39;)" class="px-gutter-md py-gutter-xs min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">View</span>
+            </button>
+          </article>
+
+          <!-- Doc 3: BHYT -->
+          <article data-cat="insurance" class="doc-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-md bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">BHYT Insurance Card</h2>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">Valid Dec 2027 • DN479••••82</p>
+              </div>
+            </div>
+            <button type="button" onclick="openVaultSheet(&#39;bhyt&#39;)" class="px-gutter-md py-gutter-xs min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">View</span>
+            </button>
+          </article>
+
+          <!-- Doc 4: Private Insurance -->
+          <article data-cat="insurance" class="doc-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">policy</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Bao Viet Senior Gold</h2>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Policy BV-2026-8841 • Active</p>
+              </div>
+            </div>
+            <button type="button" onclick="openVaultSheet(&#39;baoviet&#39;)" class="px-gutter-md py-gutter-xs min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">View</span>
+            </button>
+          </article>
+
+          <!-- Doc 5: Elder CCCD -->
+          <article data-cat="id" class="doc-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+              </div>
+              <div class="min-w-0">
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Mrs. Lan CCCD (ID)</h2>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Chip-verified • 0791 50•• ••19</p>
+              </div>
+            </div>
+            <button type="button" onclick="openVaultSheet(&#39;cccd&#39;)" class="px-gutter-md py-gutter-xs min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label shrink-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">View</span>
+            </button>
+          </article>
+
+        </section>
+      </div>
+
+      <!-- TAB 2: CARE PLAN -->
+      <div id="panel-careplan" hidden class="flex flex-col gap-gutter-md">
+
+        <!-- Care Level Card -->
+        <article class="bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span>Level 2 Care Plan</span>
+              </span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-1">Post-Hospital &amp; Mobility Support</h2>
+            </div>
+            <button type="button" onclick="openVaultSheet(&#39;reassess&#39;)" data-design-text-token="label-sm" class="min-h-[48px] px-gutter-sm font-label text-label-sm text-light-primary whitespace-nowrap">Re-assess</button>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Shared with Dr. Tran Tuan (Cho Ray) and preferred caregiver Tran Minh Anh.</p>
+        </article>
+
+        <!-- Mobility, Diet & Language -->
+        <section aria-label="Daily care profile" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Daily living &amp; preferences</h2>
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Mobility level</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Walker-assisted indoors • Wheelchair for clinic visits</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Dietary needs &amp; allergies</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Low-salt, soft foods • No shellfish • No drug allergies</span>
+            </div>
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm">
+              <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Language &amp; hobbies</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Southern Vietnamese • Gardening &amp; Cai Luong radio</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active Medications -->
+        <section aria-label="Medications in care plan" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Scheduled medications</h2>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Amlodipine 5mg</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Blood pressure • 1 tablet after dinner</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">19:00</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <div>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Metformin 500mg</p>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Blood sugar • Morning &amp; evening</p>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">08:00 / 18:00</span>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-md grid grid-cols-2 gap-gutter-sm">
+      <button type="button" onclick="openUploadModal()" class="min-h-[48px] rounded-full bg-light-secondary-container text-light-on-secondary-container font-label">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Upload document</span>
+      </button>
+      <button type="button" onclick="openVaultSheet(&#39;share&#39;)" class="min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label">
+        <span data-design-text-token="label-md" class="font-label text-label-md">Share with doctor</span>
+      </button>
+    </footer>
+
+    <!-- Upload Document Modal -->
+    <div id="vault-upload-sheet" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-30 bg-light-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-light-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Upload to vault</h3>
+          <button type="button" onclick="closeUploadModal()" aria-label="Close" class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <form onsubmit="addDocument(event)" class="flex flex-col gap-gutter-sm">
+          <div>
+            <label for="doc-title-input" data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Document title <span class="text-light-primary">• Required</span></label>
+            <input id="doc-title-input" type="text" required placeholder="e.g. ECG Report Dec 2026" class="w-full min-h-[48px] rounded-md border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface px-gutter-sm py-gutter-xs">
+          </div>
+          <div>
+            <label for="doc-cat-input" data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant mb-1">Category</label>
+            <select id="doc-cat-input" class="w-full min-h-[48px] rounded-md border-light-outline-variant bg-light-surface-container-low text-body-md text-light-on-surface px-gutter-sm py-gutter-xs">
+              <option value="rx">Prescriptions</option>
+              <option value="labs">Test results</option>
+              <option value="insurance">BHYT &amp; Insurance</option>
+              <option value="id">IDs</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full min-h-[48px] mt-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Save to encrypted vault</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Document / Care Plan Info Sheet -->
+    <div id="vault-info-sheet" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-30 bg-light-on-surface/50 flex items-end justify-center">
+      <div class="w-full max-w-[390px] bg-light-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h3 id="vt-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Details</h3>
+          <button type="button" onclick="closeVaultSheet()" aria-label="Close" class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p id="vt-sheet-body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+        <button type="button" onclick="closeVaultSheet()" class="w-full min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Done</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function setSectionTab(tab) {
+      const isVault = tab === 'vault';
+      document.getElementById('panel-vault').hidden = !isVault;
+      document.getElementById('panel-careplan').hidden = isVault;
+
+      const vBtn = document.getElementById('tab-vault');
+      const cBtn = document.getElementById('tab-careplan');
+      vBtn.setAttribute('aria-selected', isVault ? 'true' : 'false');
+      cBtn.setAttribute('aria-selected', isVault ? 'false' : 'true');
+
+      vBtn.classList.toggle('bg-light-surface-container-lowest', isVault);
+      vBtn.classList.toggle('text-light-primary', isVault);
+      vBtn.classList.toggle('text-light-on-surface-variant', !isVault);
+
+      cBtn.classList.toggle('bg-light-surface-container-lowest', !isVault);
+      cBtn.classList.toggle('text-light-primary', !isVault);
+      cBtn.classList.toggle('text-light-on-surface-variant', isVault);
+    }
+
+    function filterDocs(cat) {
+      document.querySelectorAll('.doc-chip').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.classList.toggle('bg-light-primary', active);
+        btn.classList.toggle('text-light-on-primary', active);
+        btn.classList.toggle('bg-light-surface-container', !active);
+        btn.classList.toggle('text-light-on-surface-variant', !active);
+      });
+      document.querySelectorAll('.doc-card').forEach(card => {
+        card.hidden = !(cat === 'all' || card.dataset.cat === cat);
+      });
+    }
+
+    function openUploadModal() {
+      document.getElementById('vault-upload-sheet').hidden = false;
+    }
+    function closeUploadModal() {
+      document.getElementById('vault-upload-sheet').hidden = true;
+    }
+
+    function addDocument(ev) {
+      ev.preventDefault();
+      const title = document.getElementById('doc-title-input').value.trim();
+      const cat = document.getElementById('doc-cat-input').value;
+      if (!title) return;
+
+      const card = document.createElement('article');
+      card.dataset.cat = cat;
+      card.className = 'doc-card bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm';
+      card.innerHTML =
+        '<div class="flex items-center gap-gutter-sm min-w-0">' +
+          '<div class="w-10 h-10 rounded-md bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">' +
+            '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>' +
+          '</div>' +
+          '<div class="min-w-0">' +
+            '<h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">' + title + '</h2>' +
+            '<p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Just now • PDF • Encrypted</p>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" onclick="openVaultSheet(\'custom\')" class="px-gutter-md py-gutter-xs min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label shrink-0">' +
+          '<span data-design-text-token="label-sm" class="font-label text-label-sm">View</span>' +
+        '</button>';
+
+      document.getElementById('doc-list').prepend(card);
+      ev.target.reset();
+      closeUploadModal();
+      setSectionTab('vault');
+      filterDocs('all');
+    }
+
+    const vaultInfo = {
+      access: ['Vault Access Permissions', 'Dr. Tran Tuan (Cho Ray Clinic) and Caregiver Tran Minh Anh have read-only access to prescriptions and the care plan.'],
+      rx: ['Cho Ray Cardiology Prescription', 'Prescribed Dec 08, 2026 by Dr. Tran Tuan: Amlodipine 5mg (evening), Metformin 500mg (morning & evening).'],
+      labs: ['Blood Sugar & Lipid Panel', 'Fasting glucose 108 mg/dL, HbA1c 6.3%, LDL 98 mg/dL. All values within target range for Mrs. Lan.'],
+      bhyt: ['BHYT Health Insurance Card', 'Card No. DN479••••••••82 • Registered at Cho Ray Hospital • Valid through Dec 31, 2027.'],
+      baoviet: ['Bao Viet Senior Gold Policy', 'Policy BV-2026-8841 • Covers inpatient, post-surgery rehab, and outpatient claims.'],
+      cccd: ['Mrs. Lan Citizen ID (CCCD)', 'Chip-verified CCCD 0791 50•• ••19 • Used for clinic registration and insurance claims.'],
+      reassess: ['Care Needs Assessment', 'Update mobility, memory, or post-surgery recovery needs to automatically refresh the recommended care level.'],
+      share: ['Share with Doctor or Caregiver', 'A time-limited encrypted link to Mrs. Lan’s care plan and latest prescriptions is ready to share.'],
+      custom: ['Encrypted Document', 'Document saved in Mrs. Lan’s AES-256 encrypted vault.'],
+      help: ['24/7 Carely Support', 'Need help uploading prescriptions, BHYT cards, or updating the care plan? Call 1900 6868 anytime.']
+    };
+
+    function openVaultSheet(key) {
+      const [title, body] = vaultInfo[key] || ['Document Vault', 'Ready'];
+      document.getElementById('vt-sheet-title').textContent = title;
+      document.getElementById('vt-sheet-body').textContent = body;
+      document.getElementById('vault-info-sheet').hidden = false;
+    }
+
+    function closeVaultSheet() {
+      document.getElementById('vault-info-sheet').hidden = true;
+    }
+  </script>
+
+
+</body></html>

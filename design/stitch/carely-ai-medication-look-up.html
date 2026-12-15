@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carely AI — Medication Look-Up</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="82663284c775eef7===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#157A4C',
+        'on-success': '#FFFFFF',
+        'success-container': '#C1FFD5',
+        'on-success-container': '#003920',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#005F39',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#157A4C',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#456650',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C1E6CB',
+        'light-on-secondary-container': '#163724',
+        'light-tertiary': '#8B383E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A94F55',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#690005',
+        'light-background': '#F6FBF4',
+        'light-on-background': '#181D19',
+        'light-surface': '#F6FBF4',
+        'light-surface-dim': '#D7DBD5',
+        'light-surface-bright': '#F6FBF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EE',
+        'light-surface-container': '#EBEFE9',
+        'light-surface-container-high': '#E5E9E3',
+        'light-surface-container-highest': '#DFE4DD',
+        'light-on-surface': '#181D19',
+        'light-surface-variant': '#DAE6DA',
+        'light-on-surface-variant': '#3F4941',
+        'light-outline': '#6F7A71',
+        'light-outline-variant': '#BEC9BF',
+        'light-inverse-surface': '#2D322D',
+        'light-inverse-on-surface': '#EDF2EB',
+        'light-inverse-primary': '#7ED9A2',
+        'dark-primary': '#7ED9A2',
+        'dark-on-primary': '#003920',
+        'dark-primary-container': '#157A4C',
+        'dark-on-primary-container': '#A9FFC8',
+        'dark-secondary': '#ABCFB5',
+        'dark-on-secondary': '#163724',
+        'dark-secondary-container': '#2F503C',
+        'dark-on-secondary-container': '#9DC1A7',
+        'dark-tertiary': '#FFB3B5',
+        'dark-on-tertiary': '#5D151E',
+        'dark-tertiary-container': '#A94F55',
+        'dark-on-tertiary-container': '#FFE8E7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101511',
+        'dark-on-background': '#DFE4DD',
+        'dark-surface': '#101511',
+        'dark-surface-dim': '#101511',
+        'dark-surface-bright': '#353A36',
+        'dark-surface-container-lowest': '#0A0F0C',
+        'dark-surface-container-low': '#181D19',
+        'dark-surface-container': '#1C211D',
+        'dark-surface-container-high': '#262B27',
+        'dark-surface-container-highest': '#313632',
+        'dark-on-surface': '#DFE4DD',
+        'dark-surface-variant': '#3F4941',
+        'dark-on-surface-variant': '#BEC9BF',
+        'dark-outline': '#88948A',
+        'dark-outline-variant': '#3F4941',
+        'dark-inverse-surface': '#DFE4DD',
+        'dark-inverse-on-surface': '#2D322D',
+        'dark-inverse-primary': '#006D41',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '20px',
+        'section': '28px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    html { scroll-padding-top: 84px; scroll-padding-bottom: 84px; }
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid #005F39;
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex relative overflow-x-hidden">
+
+    <!-- Minimal Left Chat-History Bar (56px Rail for 48px targets) -->
+    <aside aria-label="Chat history bar" class="w-14 shrink-0 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col items-center justify-between py-gutter-md z-20">
+      <div class="flex flex-col items-center gap-gutter-sm">
+        <button type="button" onclick="toggleHistoryDrawer()" aria-label="Expand chat history" class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:border-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dock_to_right</span>
+        </button>
+
+        <a href="CarelyAgent.html" aria-label="New AI chat" title="Carely AI Home" class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface flex items-center justify-center hover:border-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_square</span>
+        </a>
+
+        <div class="w-6 h-px bg-light-outline-variant my-gutter-xs" aria-hidden="true"></div>
+
+        <a href="CarelyChat.html" aria-label="Chat: Amlodipine 5mg refill" title="Amlodipine 5mg refill" class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center hover:border-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medication</span>
+        </a>
+        <a href="CarelyChat.html" aria-label="Chat: 7-day BP and sugar summary" title="7-day BP &amp; sugar summary" class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center hover:border-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+        </a>
+        <a href="CarelyChat.html" aria-label="Chat: Book Minh Anh tomorrow" title="Book Minh Anh tomorrow" class="w-12 h-12 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant flex items-center justify-center hover:border-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_check</span>
+        </a>
+        <a href="CarelyMedLookup.html" aria-current="page" aria-label="Active scan: Medication look-up" title="Medication look-up" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+        </a>
+      </div>
+
+      <a href="../family-home/FamilyHome.html" aria-label="Open Carely App" title="Carely App" class="w-12 h-12 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_health</span>
+      </a>
+    </aside>
+
+    <!-- Expandable Chat History Drawer -->
+    <div id="history-drawer" hidden role="dialog" aria-modal="true" aria-label="Chat history" class="fixed inset-y-0 left-0 z-30 w-[264px] bg-light-surface-container-lowest border-r border-light-outline-variant p-gutter-md flex flex-col justify-between">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">history</span>
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Chat history</span>
+          </div>
+          <button type="button" onclick="toggleHistoryDrawer()" aria-label="Close chat history" class="w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <a href="CarelyAgent.html" class="min-h-[48px] px-gutter-md rounded-full bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+          <span>New Carely AI chat</span>
+        </a>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant px-gutter-xs">Today</span>
+          <a href="CarelyChat.html" class="min-h-[48px] px-gutter-sm py-gutter-sm rounded-lg hover:bg-light-surface-container-low flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Amlodipine 5mg refill</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant shrink-0">08:42</span>
+          </a>
+          <a href="CarelyMedLookup.html" onclick="toggleHistoryDrawer()" class="min-h-[48px] px-gutter-sm py-gutter-sm rounded-lg bg-light-secondary-container text-light-on-secondary-container flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md truncate">Medication look-up</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm shrink-0">Now</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="../family-home/FamilyHome.html" class="min-h-[48px] px-gutter-md rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md inline-flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home_health</span>
+        <span>Back to Carely app</span>
+      </a>
+    </div>
+
+    <!-- Right Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col justify-between">
+
+      <!-- Minimal AI Header -->
+      <header class="sticky top-0 z-10 px-gutter-md pt-gutter-lg pb-gutter-sm bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-gutter-xs">
+        <div class="flex items-center gap-gutter-xs min-w-0">
+          <a href="CarelyAgent.html" aria-label="Back to Carely AI Home" class="w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="min-w-0">
+            <h1 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight truncate">Pill scanner</h1>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary truncate">Synced with Carely</p>
+          </div>
+        </div>
+
+        <button type="button" onclick="openAiHelp()" class="inline-flex items-center justify-center gap-1 min-h-[48px] px-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-label text-label-sm shrink-0">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">help</span>
+          <span>Help</span>
+        </button>
+      </header>
+
+      <!-- Main Camera & Chat Area -->
+      <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+        <!-- 1. Camera Capture Viewfinder -->
+        <section aria-label="Medication camera capture" class="bg-light-surface-container-lowest border border-light-primary rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">photo_camera</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Camera capture</h2>
+            </div>
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+              <span>Matched</span>
+            </span>
+          </div>
+
+          <!-- Simulated Camera Frame of Medicine Box / Blister Pack -->
+          <div class="rounded-md border border-light-outline-variant bg-light-surface-container-low overflow-hidden">
+            <svg id="camera-preview-svg" viewBox="0 0 326 144" class="w-full h-36 block" role="img" aria-label="Captured medication photo">
+              <rect width="326" height="144" fill="#181D19"></rect>
+              <rect x="68" y="24" width="190" height="96" rx="10" fill="#FFFFFF"></rect>
+              <rect x="68" y="24" width="52" height="96" rx="10" fill="#157A4C"></rect>
+              <text id="cam-med-title" x="134" y="60" fill="#181D19" font-family="DM Sans, sans-serif" font-size="14" font-weight="700">AMLODIPINE 5mg</text>
+              <text id="cam-med-sub" x="134" y="78" fill="#3F4941" font-family="DM Sans, sans-serif" font-size="10.5" font-weight="500">STADA • 30 tablets</text>
+              <rect x="134" y="90" width="96" height="16" rx="8" fill="#C1E6CB"></rect>
+              <text x="182" y="101" text-anchor="middle" fill="#003920" font-family="DM Mono, monospace" font-size="9" font-weight="500">Rx • BP Control</text>
+              <path d="M24 34 V18 H40 M286 18 H302 V34 M24 110 V126 H40 M286 126 H302 V110" stroke="#7ED9A2" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" onclick="captureSample()" class="min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">camera</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Snap another</span>
+            </button>
+            <button type="button" onclick="captureSample()" class="min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label inline-flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">From gallery</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 2. Chat-Form AI Answer Thread -->
+        <section aria-label="Medication look-up conversation" id="med-chat-thread" class="flex flex-col gap-gutter-sm">
+
+          <!-- User Captured Image Prompt -->
+          <div class="self-end max-w-[88%] bg-light-surface-container-high text-light-on-surface rounded-xl px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs">
+            <span id="cam-user-tag" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Photo • Amlodipine 5mg</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">What is this medicine and can Mrs. Lan take it tonight?</p>
+          </div>
+
+          <!-- Carely AI Chat Answer -->
+          <article class="self-start w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <div class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Carely AI</span>
+              </div>
+              <span data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-gutter-xs py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">verified_user</span>
+                <span>Safe</span>
+              </span>
+            </div>
+
+            <p id="ai-med-answer" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              This is <strong>Amlodipine 5mg (STADA)</strong> for blood pressure control. It matches Mrs. Lan’s Cho Ray prescription and has no interactions with her Metformin 500mg.
+            </p>
+
+            <div class="bg-light-surface-container-low rounded-md p-gutter-sm grid grid-cols-2 gap-gutter-sm">
+              <div>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Dosage</span>
+                <span id="ai-med-dose" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">1 tab • 07:00 PM</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant">Take with</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">After dinner</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-xs pt-gutter-xs">
+              <button type="button" onclick="confirmQuickAction(this, &#39;Added to 19:00&#39;)" class="min-h-[48px] px-gutter-sm rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm">Add to schedule</button>
+              <button type="button" id="refill-btn" onclick="openRefillConfirm()" class="min-h-[48px] px-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Order refill (85k₫)</button>
+            </div>
+          </article>
+
+        </section>
+
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant text-center px-gutter-sm">
+          Information, not a diagnosis. Emergency: SOS or call 115.
+        </p>
+
+      </main>
+
+      <!-- Floating Pill AI Composer -->
+      <footer class="sticky bottom-0 z-10 px-gutter-md pb-gutter-md pt-gutter-xs bg-light-surface">
+        <form onsubmit="sendMedQuestion(event)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-full p-1 flex items-center gap-gutter-xs">
+          <button type="button" onclick="captureSample()" aria-label="Capture medication photo" class="w-12 h-12 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_camera</span>
+          </button>
+          <input id="med-chat-input" type="text" placeholder="Ask about this pill..." class="flex-1 min-w-0 min-h-[48px] border-0 bg-transparent text-body-md text-light-on-surface focus:ring-0 px-gutter-xs">
+          <button type="submit" aria-label="Send question" class="w-12 h-12 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_upward</span>
+          </button>
+        </form>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- Confirmation & Help Sheet -->
+  <div id="ai-sheet" hidden role="dialog" aria-modal="true" class="fixed inset-0 z-30 bg-light-on-surface/50 flex items-end justify-center">
+    <div class="w-full max-w-[390px] bg-light-surface-container-lowest rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h3 id="ai-sheet-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Carely AI</h3>
+        <button type="button" onclick="closeAiSheet()" aria-label="Close" class="w-12 h-12 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="ai-sheet-body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant"></p>
+      <div id="ai-confirm-actions" hidden class="grid grid-cols-2 gap-gutter-sm">
+        <button type="button" onclick="closeAiSheet()" class="min-h-[48px] rounded-full bg-light-surface-container text-light-on-surface font-label">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Cancel</span>
+        </button>
+        <button type="button" onclick="confirmOrder()" class="min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Confirm order</span>
+        </button>
+      </div>
+      <button type="button" id="ai-sheet-done" onclick="closeAiSheet()" class="w-full min-h-[48px] rounded-full bg-light-primary text-light-on-primary font-label">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Done</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    let sampleIdx = 0;
+    const samples = [
+      {
+        title: 'AMLODIPINE 5mg',
+        sub: 'STADA • 30 tablets',
+        tag: 'Photo • Amlodipine 5mg',
+        answer: 'This is <strong>Amlodipine 5mg (STADA)</strong> for blood pressure control. It matches Mrs. Lan’s Cho Ray prescription and has no interactions with her Metformin 500mg.',
+        dose: '1 tab • 07:00 PM'
+      },
+      {
+        title: 'METFORMIN 500mg',
+        sub: 'Glucophage • 60 tabs',
+        tag: 'Photo • Metformin 500mg',
+        answer: 'This is <strong>Metformin 500mg</strong> for blood sugar management. Mrs. Lan takes 1 tablet at 08:00 AM and 06:00 PM with meals.',
+        dose: '1 tab • 08:00 / 18:00'
+      }
+    ];
+
+    function toggleHistoryDrawer() {
+      const drawer = document.getElementById('history-drawer');
+      drawer.hidden = !drawer.hidden;
+    }
+
+    function captureSample() {
+      sampleIdx = (sampleIdx + 1) % samples.length;
+      const s = samples[sampleIdx];
+      document.getElementById('cam-med-title').textContent = s.title;
+      document.getElementById('cam-med-sub').textContent = s.sub;
+      document.getElementById('cam-user-tag').textContent = s.tag;
+      document.getElementById('ai-med-answer').innerHTML = s.answer;
+      document.getElementById('ai-med-dose').textContent = s.dose;
+    }
+
+    function confirmQuickAction(btn, doneText) {
+      btn.textContent = doneText;
+      btn.classList.remove('bg-light-surface-container', 'bg-light-secondary-container');
+      btn.classList.add('bg-success-container', 'text-on-success-container');
+    }
+
+    function openRefillConfirm() {
+      document.getElementById('ai-sheet-title').textContent = 'Confirm Long Chau order';
+      document.getElementById('ai-sheet-body').textContent = 'Order Amlodipine 5mg (30 tablets) for Mrs. Lan at 85,000₫? Delivery ETA 45 minutes.';
+      document.getElementById('ai-confirm-actions').hidden = false;
+      document.getElementById('ai-sheet-done').hidden = true;
+      document.getElementById('ai-sheet').hidden = false;
+    }
+
+    function confirmOrder() {
+      const btn = document.getElementById('refill-btn');
+      btn.textContent = 'Ordered • 45m';
+      btn.classList.remove('bg-light-primary', 'text-light-on-primary');
+      btn.classList.add('bg-success-container', 'text-on-success-container');
+      closeAiSheet();
+    }
+
+    function openAiHelp() {
+      document.getElementById('ai-sheet-title').textContent = '24/7 Carely AI Support';
+      document.getElementById('ai-sheet-body').textContent = 'Point your camera at any pill box or blister pack to verify dosage against Mrs. Lan’s Carely prescriptions. Information, not a diagnosis.';
+      document.getElementById('ai-confirm-actions').hidden = true;
+      document.getElementById('ai-sheet-done').hidden = false;
+      document.getElementById('ai-sheet').hidden = false;
+    }
+
+    function closeAiSheet() {
+      document.getElementById('ai-sheet').hidden = true;
+    }
+
+    function sendMedQuestion(ev) {
+      ev.preventDefault();
+      const input = document.getElementById('med-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const thread = document.getElementById('med-chat-thread');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'self-end max-w-[88%] bg-light-surface-container-high text-light-on-surface rounded-xl px-gutter-md py-gutter-sm';
+      userMsg.innerHTML = '<p data-design-text-token="body-md" class="font-body text-body-md">' + text + '</p>';
+      thread.appendChild(userMsg);
+
+      const botMsg = document.createElement('article');
+      botMsg.className = 'self-start w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md flex flex-col gap-gutter-xs';
+      botMsg.innerHTML =
+        '<div class="flex items-center gap-gutter-xs"><div class="w-6 h-6 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span></div><span class="font-label text-label-md text-light-on-surface">Carely AI</span></div>' +
+        '<p class="font-body text-body-md text-light-on-surface">Checked against Mrs. Lan’s care plan: take with a full glass of water after food, and avoid grapefruit juice.</p>';
+      thread.appendChild(botMsg);
+
+      input.value = '';
+    }
+  </script>
+
+
+</body></html>
