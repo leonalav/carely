@@ -1,0 +1,10 @@
+import type { Artifact, Built, CoreCtx, CoreDb } from './types';
+export const METRICS: Record<string, { label: string; unit: string; target: { min: number; max: number; min2?: number; max2?: number } | null }>;
+export const BUILDERS: Record<string, (db: CoreDb, ctx: CoreCtx, params?: any) => Built>;
+export const ARTIFACT_PARAMS: Record<string, string>;
+export function fmtVnd(n: number): string;
+export function vnTime(iso: string): string;
+export function vnDay(iso: string): string;
+export function vitalStatus(kind: string, v1: number, v2?: number | null): 'ok' | 'watch' | 'alert';
+export function tableArtifact(title: string, rows: Record<string, any>[]): Artifact;
+export function buildArtifact(db: CoreDb, ctx: CoreCtx, type: string, params?: any): Built;

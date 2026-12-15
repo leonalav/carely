@@ -1,165 +1,116 @@
-import { router } from 'expo-router';
-import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { Pressable, StyleSheet, View } from 'react-native';
 
-import { AiHeader, AiMessage, AiShell, UserMessage } from '@/components/ai-shell';
+import { AiConversation, CAMERA_MODES } from '@/components/ai-conversation';
 import { Icon } from '@/components/icon';
 import { T } from '@/components/text';
-import { Avatar, Badge, Button, Card, ChipGroup, Chip, Disclaimer, HelpButton, Row, useInfoSheet } from '@/components/ui';
+import { Avatar, Button, Row } from '@/components/ui';
 import { useElder } from '@/data/elder-context';
-import { DISCLAIMER } from '@/data/mock';
-import { VoiceSheet } from '@/components/voice';
-import { stopSpeaking } from '@/lib/speech';
-import { useCarelyChat } from '@/lib/use-carely-chat';
+import type { ScanMode } from '@/lib/ai';
 import { colors, radius, space } from '@/theme/tokens';
 
-/** "Carely AI — Healthcare Agent" home. */
-export default function CarelyAgent() {
-  const { active } = useElder();
-  const [info, sheet] = useInfoSheet();
-  const [voice, setVoice] = useState(false);
-  const [handsFree, setHandsFree] = useState(false);
-  const [refill, setRefill] = useState<'idle' | 'ordered'>('idle');
-  const { turns, ask } = useCarelyChat('family');
+const quick = [
+  { icon: 'monitor_heart', label: 'Blood pressure this week', q: 'How was her blood pressure this week?' },
+  { icon: 'medication', label: 'Today’s medicines', q: 'Which medicines has she taken today?' },
+  { icon: 'person_add', label: 'Book a caregiver', q: 'Who is free tomorrow at 2pm for 3 hours?' },
+  { icon: 'calendar_month', label: 'This week’s calendar', q: 'What’s on the calendar this week?' },
+  { icon: 'account_balance_wallet', label: 'Care spending', q: 'How much did we spend on her care this month?' },
+  { icon: 'assignment_turned_in', label: 'Last visit report', q: 'Show me the last visit report.' },
+];
 
+const cameraCopy: Record<string, { icon: string; label: string; sub: string }> = {
+  medicine: { icon: 'medication', label: 'Medicine', sub: 'Check a pill box' },
+  document: { icon: 'description', label: 'Document', sub: 'Rx, lab result' },
+  text: { icon: 'text_fields', label: 'Any text', sub: 'Select & ask' },
+};
+
+/** "Carely AI": a new conversation. Quick actions and camera modes until the first message. */
+export default function CarelyAgent() {
+  const params = useLocalSearchParams<{ q?: string; camera?: string; voice?: string }>();
+  const { active } = useElder();
+  const first = active.shortName.split(' (')[0];
   return (
-    <AiShell
-      onSend={ask}
-      header={
-        <AiHeader
-          title="Carely AI"
-          right={
-            <Row gap={space.xs}>
-              <Button label="Carely" icon="carely" variant="outline" small onPress={() => router.dismissTo('/family')} />
-              <HelpButton compact onPress={() => info('Carely AI', `Ask about vitals, medicines, bookings or visits. ${DISCLAIMER}`)} />
-            </Row>
-          }
-        />
-      }>
-      {handsFree ? (
-        <Card tone="primary">
-          <Row>
-            <Icon name="graphic_eq" size={28} color={colors.onPrimary} />
-            <View style={{ flex: 1 }}>
-              <T variant="labelMd" color={colors.onPrimary}>
-                Voice agent on • English / Tiếng Việt
-              </T>
-              <T variant="labelSm" color={colors.onPrimary}>
-                Answers are read aloud. Try “Order Mrs. Lan’s meds” or “Book Minh Anh”
+    <AiConversation
+      prompt={params.q}
+      camera={CAMERA_MODES.includes(params.camera as ScanMode) ? (params.camera as ScanMode) : undefined}
+      handsFree={params.voice === '1'}
+      empty={({ ask, openCamera, startVoice }) => (
+        <View style={{ gap: space.md }}>
+          <View style={{ alignItems: 'center', gap: space.sm, paddingVertical: space.sm }}>
+            <View style={styles.orb}>
+              <Icon name="carely" size={48} />
+            </View>
+            <T variant="headlineMd" center>
+              Good morning, Minh
+            </T>
+            <T color={colors.onSurfaceVariant} center>
+              Ask about {first}’s health, medicines, visits or costs. Answers come from the care circle’s shared records.
+            </T>
+            <View style={styles.contextPill}>
+              <Avatar source={active.photo} initials="L" size={24} />
+              <T variant="labelSm">
+                {first} • {active.vitals.bp} • 3 tabs left
               </T>
             </View>
+          </View>
+
+          <T variant="labelMd" color={colors.onSurfaceVariant}>
+            Ask with the camera
+          </T>
+          <Row gap={space.sm} style={{ alignItems: 'stretch' }}>
+            {CAMERA_MODES.map((m) => (
+              <Pressable key={m} accessibilityRole="button" onPress={() => openCamera(m)} style={({ pressed }) => [styles.mode, pressed && { backgroundColor: colors.surfaceLow }]}>
+                <Icon name={cameraCopy[m].icon} size={22} color={colors.primary} />
+                <T variant="labelMd" numberOfLines={1}>
+                  {cameraCopy[m].label}
+                </T>
+                <T variant="labelSm" color={colors.onSurfaceVariant} numberOfLines={2}>
+                  {cameraCopy[m].sub}
+                </T>
+              </Pressable>
+            ))}
           </Row>
-          <Row>
-            <Button label="Speak again" icon="mic" variant="inverse" small onPress={() => setVoice(true)} />
-            <Button
-              label="End voice"
-              variant="tonal"
-              small
-              onPress={() => {
-                stopSpeaking();
-                setHandsFree(false);
-              }}
-            />
-          </Row>
-        </Card>
-      ) : null}
+          <Pressable accessibilityRole="button" onPress={startVoice} style={({ pressed }) => [styles.voice, pressed && { opacity: 0.9 }]}>
+            <Icon name="graphic_eq" size={22} color={colors.onPrimary} />
+            <View style={{ flex: 1 }}>
+              <T variant="labelLg" color={colors.onPrimary}>
+                Voice agent
+              </T>
+              <T variant="labelSm" color={colors.inversePrimary}>
+                Talk hands-free in English or Tiếng Việt
+              </T>
+            </View>
+            <Icon name="mic" size={22} color={colors.onPrimary} />
+          </Pressable>
 
-      <View style={{ alignItems: 'center', gap: space.sm, paddingVertical: space.sm }}>
-        <View style={styles.orb}>
-          <Icon name="auto_awesome" size={36} color={colors.onPrimary} />
+          <T variant="labelMd" color={colors.onSurfaceVariant}>
+            Try asking
+          </T>
+          <View style={styles.grid}>
+            {quick.map((x) => (
+              <Pressable key={x.label} accessibilityRole="button" onPress={() => ask(x.q)} style={({ pressed }) => [styles.quick, pressed && { backgroundColor: colors.surfaceLow }]}>
+                <Icon name={x.icon} size={20} color={colors.primary} />
+                <T variant="labelMd" style={{ flex: 1 }}>
+                  {x.label}
+                </T>
+              </Pressable>
+            ))}
+          </View>
+          <Button label="See every card Carely AI can show" icon="dashboard_customize" variant="text" onPress={() => router.push('/family/ai/artifacts')} />
         </View>
-        <T variant="headlineMd" center>
-          Good morning, Minh
-        </T>
-        <T color={colors.onSurfaceVariant} center>
-          {active.shortName.split(' (')[0]}’s vitals are steady today. How can I help with her care?
-        </T>
-        <View style={styles.contextPill}>
-          <Avatar source={active.photo} initials="L" size={24} />
-          <T variant="labelSm">
-            {active.shortName.split(' (')[0]} • {active.vitals.bp} • 3 tabs
-          </T>
-        </View>
-      </View>
-
-      <Row style={{ alignItems: 'stretch' }}>
-        <Card href="/family/ai/scan?open=1" style={{ flex: 1 }}>
-          <Icon name="photo_camera" color={colors.primary} />
-          <T variant="titleMd">Scan medicine</T>
-          <T variant="labelSm" color={colors.onSurfaceVariant}>
-            Camera look-up
-          </T>
-        </Card>
-        <Card
-          onPress={() => {
-            setHandsFree(true);
-            setVoice(true);
-          }}
-          style={{ flex: 1 }}>
-          <Icon name="graphic_eq" color={colors.primary} />
-          <T variant="titleMd">Voice agent</T>
-          <T variant="labelSm" color={colors.onSurfaceVariant}>
-            Hands-free care
-          </T>
-        </Card>
-      </Row>
-
-      <Card tone="low">
-        <Row style={{ justifyContent: 'space-between' }}>
-          <Badge label="Refill suggestion" icon="medication" tone="warning" />
-          <T variant="mono">85,000₫</T>
-        </Row>
-        <T>Mrs. Lan has 3 Amlodipine 5mg tablets left. Order a 30-tab refill from Long Chau?</T>
-        <Row>
-          {refill === 'ordered' ? (
-            <Badge label="Ordered • 45m" icon="check_circle" />
-          ) : (
-            <Button label="Order refill" small onPress={() => setRefill('ordered')} />
-          )}
-          <Button label="Ask agent" variant="text" small href="/family/ai/chat" />
-        </Row>
-      </Card>
-
-      <T variant="labelSm" color={colors.onSurfaceVariant}>
-        Try asking Carely AI
-      </T>
-      <ChipGroup>
-        {['7-day BP & sugar', 'Book Minh Anh', 'Yesterday’s visit'].map((p) => (
-          <Chip key={p} label={p} icon="auto_awesome" onPress={() => ask(p)} />
-        ))}
-      </ChipGroup>
-
-      {turns.map((t, i) => (
-        <View key={i} style={{ gap: space.sm }}>
-          <UserMessage>{t.q}</UserMessage>
-          <AiMessage tag={t.live ? 'Carely AI' : 'Demo'}>
-            {t.a === null ? <ActivityIndicator color={colors.primary} style={{ alignSelf: 'flex-start' }} /> : <T>{t.a}</T>}
-          </AiMessage>
-        </View>
-      ))}
-      {turns.length ? (
-        <Pressable onPress={() => router.push('/family/ai/chat')}>
-          <T variant="labelMd" color={colors.primary} center>
-            Open full conversation →
-          </T>
-        </Pressable>
-      ) : null}
-
-      <Disclaimer>{DISCLAIMER}</Disclaimer>
-      <VoiceSheet visible={voice} onClose={() => setVoice(false)} onResult={(q) => ask(q, { speakReply: true })} title="Voice agent" />
-      {sheet}
-    </AiShell>
+      )}
+    />
   );
 }
 
 const styles = StyleSheet.create({
   orb: {
-    width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: colors.primary,
+    width: 76,
+    height: 76,
+    borderRadius: 38,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colors.surfaceLowest,
     borderWidth: 6,
     borderColor: colors.secondaryContainer,
   },
@@ -167,9 +118,33 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.xs,
-    paddingRight: space.sm,
     padding: 4,
+    paddingRight: space.sm,
     borderRadius: radius.full,
+    borderWidth: 1,
+    borderColor: colors.outlineVariant,
+    backgroundColor: colors.surfaceLowest,
+  },
+  mode: {
+    flex: 1,
+    gap: 2,
+    padding: space.sm + 2,
+    borderRadius: radius.lg,
+    borderWidth: 1,
+    borderColor: colors.outlineVariant,
+    backgroundColor: colors.surfaceLowest,
+  },
+  voice: { flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, borderRadius: radius.lg, backgroundColor: colors.primary },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm },
+  quick: {
+    flexBasis: '47%',
+    flexGrow: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.sm,
+    minHeight: 56,
+    padding: space.sm + 2,
+    borderRadius: radius.md,
     borderWidth: 1,
     borderColor: colors.outlineVariant,
     backgroundColor: colors.surfaceLowest,

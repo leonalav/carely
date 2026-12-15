@@ -7,6 +7,7 @@ import { Logo, Wordmark } from '@/components/logo';
 import { T } from '@/components/text';
 import { Button, HelpButton, Row, Screen, useInfoSheet } from '@/components/ui';
 import { SUPPORT_LINE } from '@/data/mock';
+import { setParty } from '@/lib/store';
 import { colors, radius, space, target, type } from '@/theme/tokens';
 
 type Role = { key: string; label: string; icon: string; blurb: string; href: Href };
@@ -67,7 +68,10 @@ export default function ChooseRole() {
       }
       footer={
         <>
-          <Button label={`Continue as ${role.label}`} iconRight="arrow_forward" onPress={() => router.replace(role.href)} block />
+          <Button label={`Continue as ${role.label}`} iconRight="arrow_forward" onPress={() => {
+              setParty(role.key === 'elderly' ? 'patient' : role.key === 'family' ? 'family' : 'caregiver');
+              router.replace(role.href);
+            }} block />
           <Button
             label="Already have an account? Sign in"
             variant="neutral"

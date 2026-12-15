@@ -6,6 +6,7 @@ import { Icon } from '@/components/icon';
 import { T } from '@/components/text';
 import { Avatar, Badge, Button, Card, Grid, HelpButton, Row, SectionHeader, Screen, Sheet, useInfoSheet } from '@/components/ui';
 import { photos } from '@/data/mock';
+import { ackAlert, markDoseTaken, raiseSos, useTodayDoses, useTodayVisit, vnTime } from '@/lib/care-data';
 import { speak } from '@/lib/speech';
 import { colors, radius, space, targetLarge } from '@/theme/tokens';
 
@@ -19,8 +20,17 @@ const moods = [
 /** "Elderly Companion Home": big, simple, voice-first. */
 export default function ElderlyHome() {
   const [info, sheet] = useInfoSheet(true);
-  const [sos, setSos] = useState(false);
-  const [taken, setTaken] = useState(false);
+  const [sos, setSos] = useState<string | null>(null);
+  // Shared with the family and caregiver apps.
+  const { doses, next, taken: takenCount, total } = useTodayDoses('lan');
+  const visit = useTodayVisit({ patientId: 'lan' });
+  const [justTook, setJustTook] = useState<string | null>(null);
+  const shown = doses.find((d) => d.id === justTook) ?? next;
+  const taken = shown?.status === 'taken';
+  const sayDose = (d?: typeof next) =>
+    d
+      ? speak(`Bà Lan ơi, ${d.time} rồi, bà nhớ uống ${d.dose === '1 tab' ? 'một viên' : d.dose} ${d.name}${d.withFood ? `, ${d.withFood.toLowerCase().includes('breakfast') ? 'cùng bữa sáng' : d.withFood.toLowerCase().includes('dinner') ? 'sau bữa tối' : 'trước khi ngủ'}` : ''} nhé.`, { slow: true })
+      : speak('Bà Lan ơi, hôm nay bà đã uống đủ thuốc rồi ạ.', { slow: true });
   const [mood, setMood] = useState<string | null>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -44,7 +54,7 @@ export default function ElderlyHome() {
       }>
       <Pressable
         accessibilityRole="button"
-        onPress={() => setSos(true)}
+        onPress={() => setSos(raiseSos('lan', 'lan'))}
         style={({ pressed }) => [styles.sos, pressed && { opacity: 0.85 }]}>
         <Icon name="emergency_share" size={36} color={colors.onPrimary} />
         <View style={{ flex: 1 }}>
@@ -75,32 +85,52 @@ export default function ElderlyHome() {
         <Icon name="graphic_eq" size={32} color={colors.primary} />
       </Pressable>
 
-      <SectionHeader large title="Today for you" action="All routines" onAction={() => info('Today’s routine', '08:00 Blood pressure pill\n09:00 Minh Anh arrives\n10:30 Clinic visit\n12:00 Lunch\n19:00 Evening pill')} />
-      <Card highlight={!taken}>
+      <SectionHeader large title="Today for you" action="All routines" onAction={() => info('Today’s medicines', doses.map((d) => `${d.time}  ${d.name}  ${d.status === 'taken' ? '✓' : ''}`).join('\n'))} />
+      <Card highlight={!!shown && !taken}>
         <Row gap={space.sm}>
           <Icon name="medication" size={28} color={colors.primary} />
           <T variant="labelMd" color={colors.primary}>
-            08:00 AM • Voice reminder
+            {shown ? `${shown.time} • Voice reminder` : 'All done today'} • {takenCount}/{total} taken
           </T>
         </Row>
-        <T variant="titleLg">Morning blood pressure pill</T>
+        <T variant="titleLg">{shown ? shown.name : 'No more medicines today'}</T>
         <T variant="bodyLg" color={colors.onSurfaceVariant}>
-          1 tablet after breakfast with a full glass of warm water.
+          {shown ? `${shown.dose} • ${shown.withFood} • for ${String(shown.purpose).toLowerCase()}` : 'Well done! Your family can see this.'}
         </T>
         <View style={{ gap: space.sm }}>
-          <Button large block label={taken ? 'Taken ✓' : 'I took it'} icon="check_circle" disabled={taken} onPress={() => setTaken(true)} />
-          <Button large block label="Read aloud" icon="volume_up" variant="neutral" onPress={() => speak('Bà Lan ơi, đến giờ uống thuốc huyết áp rồi ạ. Bà uống một viên sau bữa sáng, với một ly nước ấm nhé.', { slow: true })} />
+          {shown ? (
+            <Button
+              large
+              block
+              label={taken ? 'Taken ✓ Your family can see it' : 'I took it'}
+              icon="check_circle"
+              disabled={taken}
+              onPress={() => {
+                setJustTook(shown.id);
+                markDoseTaken(shown.id, 'lan');
+              }}
+            />
+          ) : null}
+          <Button large block label="Read aloud" icon="volume_up" variant="neutral" onPress={() => sayDose(shown && !taken ? shown : next)} />
         </View>
       </Card>
       <Card tone="low">
         <Row>
           <Avatar source={photos.minhAnh} size={56} />
           <View style={{ flex: 1 }}>
-            <T variant="titleMd">Minh Anh arrives 9:00 AM</T>
-            <T color={colors.onSurfaceVariant}>Clinic escort at 10:30 AM</T>
+            <T variant="titleMd">
+              {visit.visit
+                ? visit.visit.status === 'in_progress'
+                  ? `${visit.caregiver?.short_name} is here`
+                  : visit.visit.status === 'completed'
+                    ? `${visit.caregiver?.short_name} visited today`
+                    : `${visit.caregiver?.short_name} arrives ${vnTime(visit.visit.start_at)}`
+                : 'No visit today'}
+            </T>
+            <T color={colors.onSurfaceVariant}>{visit.total ? `${visit.done} of ${visit.total} care tasks done` : 'Clinic escort on Friday 10:30'}</T>
           </View>
         </Row>
-        <Button large label="Need help" variant="outline" block onPress={() => info('Help is on the way', 'We told Minh Anh you need help. She will call you in a moment.')} />
+        <Button large label="Need help" variant="outline" block onPress={() => info('Help is on the way', 'We told Minh Anh you need help. Minh Anh will call you in a moment.')} />
       </Card>
 
       <SectionHeader large title="Family board" action="Open album" onAction={() => router.navigate('/elderly/album')} />
@@ -165,12 +195,21 @@ export default function ElderlyHome() {
 
       <Button label="Switch role" variant="text" icon="swap_horiz" onPress={() => router.replace('/')} />
 
-      <Sheet large visible={sos} onClose={() => setSos(false)} title="Calling for help">
+      <Sheet large visible={!!sos} onClose={() => setSos(null)} title="Calling for help">
         <T variant="bodyLg" color={colors.onSurfaceVariant}>
           Your location is being shared with Minh and Minh Anh. If no one answers in 30 seconds, Carely calls 115.
         </T>
-        <Button large label="Call 115 now" icon="call" variant="danger" block onPress={() => setSos(false)} />
-        <Button large label="I’m okay, cancel" variant="neutral" block onPress={() => setSos(false)} />
+        <Button large label="Call 115 now" icon="call" variant="danger" block onPress={() => setSos(null)} />
+        <Button
+          large
+          label="I’m okay, cancel"
+          variant="neutral"
+          block
+          onPress={() => {
+            if (sos) ackAlert(sos, 'lan');
+            setSos(null);
+          }}
+        />
       </Sheet>
       {sheet}
     </Screen>

@@ -20,26 +20,46 @@ export type LensResult = {
   text: string;
   fields: Record<string, string>;
   photoUri?: string;
+  /** The analysed frame as a small JPEG (base64), for sending to the chat model. */
+  base64?: string;
+  mode: ScanMode;
   demo?: boolean;
 };
 
 type Frame = { uri: string; w: number; h: number };
 
-const copy: Record<ScanMode, { title: string; hint: string; demo: LensResult }> = {
+const copy: Record<ScanMode, { title: string; tab: string; icon: string; hint: string; looking: string; demo: LensResult }> = {
   medicine: {
     title: 'Scan medicine',
+    tab: 'Medicine',
+    icon: 'medication',
     hint: 'Point at the name on the box or blister pack',
-    demo: { value: 'Amlodipine 5mg', text: 'AMLODIPINE 5mg', fields: { brand: 'STADA', quantity: '30 tablets' }, demo: true },
+    looking: 'medicine name',
+    demo: { mode: 'medicine', value: 'Amlodipine 5mg', text: 'AMLODIPINE 5mg', fields: { brand: 'STADA', quantity: '30 tablets' }, demo: true },
   },
   'id-card': {
     title: 'Scan CCCD',
+    tab: 'ID card',
+    icon: 'badge',
     hint: 'Fit the front of the ID card in the frame',
-    demo: { value: '079154001234', text: '079154001234', fields: { name: 'NGUYỄN THỊ LAN' }, demo: true },
+    looking: 'ID number',
+    demo: { mode: 'id-card', value: '079154001234', text: '079154001234', fields: { name: 'NGUYỄN THỊ LAN' }, demo: true },
   },
   document: {
     title: 'Scan document',
+    tab: 'Document',
+    icon: 'description',
     hint: 'Hold steady over the page title',
-    demo: { value: 'Cardiology discharge summary', text: 'DISCHARGE SUMMARY', fields: { category: 'Discharge' }, demo: true },
+    looking: 'title',
+    demo: { mode: 'document', value: 'Cardiology discharge summary', text: 'DISCHARGE SUMMARY', fields: { category: 'Discharge' }, demo: true },
+  },
+  text: {
+    title: 'Select text',
+    tab: 'Any text',
+    icon: 'text_fields',
+    hint: 'Point at any printed text',
+    looking: 'key line',
+    demo: { mode: 'text', value: 'Uống sau bữa ăn tối', text: 'Uống sau bữa ăn tối', fields: { language: 'vi' }, demo: true },
   },
 };
 
@@ -85,6 +105,10 @@ function readingOrder(blocks: TextBlock[], idx: number[]) {
 export function LensScanner(props: {
   visible: boolean;
   mode: ScanMode;
+  /** Let the person switch between these modes (like Lens tabs). */
+  modes?: ScanMode[];
+  /** Label of the confirm button, e.g. "Attach". */
+  useLabel?: string;
   onClose: () => void;
   onDone: (result: LensResult) => void;
 }) {
@@ -94,15 +118,21 @@ export function LensScanner(props: {
 
 function Scanner({
   visible,
-  mode,
+  mode: initialMode,
+  modes,
+  useLabel = 'Use',
   onClose,
   onDone,
 }: {
   visible: boolean;
   mode: ScanMode;
+  modes?: ScanMode[];
+  useLabel?: string;
   onClose: () => void;
   onDone: (result: LensResult) => void;
 }) {
+  const [mode, setMode] = useState<ScanMode>(initialMode);
+  const [frame64, setFrame64] = useState<string | undefined>(undefined);
   const [permission, requestPermission] = useCameraPermissions();
   const { configured } = useAiConfig();
   const cam = useRef<CameraView>(null);
@@ -163,6 +193,7 @@ function Scanner({
           const r = await detectText(b64, mode, { signal: ctrl.signal });
           if (!alive) break;
           setError(null);
+          setFrame64(b64);
           show({ uri: shot.uri, w: shot.width, h: shot.height }, r);
           if (r.value && r.selected.length) {
             // Found it: freeze on this exact frame so the boxes line up perfectly.
@@ -203,6 +234,7 @@ function Scanner({
         return;
       }
       const b64 = await prepare(shot.uri, shot.width, shot.height, 1280);
+      setFrame64(b64);
       const r = await detectText(b64, mode);
       show(f, r);
       setError(r.blocks.length ? null : 'No text found. Move closer and try again.');
@@ -261,7 +293,7 @@ function Scanner({
         {frozen ? <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(0,0,0,0.25)' }]} pointerEvents="none" /> : null}
 
         {!frozen && granted ? <ScanFrame /> : null}
-        {(busy && !boxes.length) || phase === 'reading' ? <Sparkles W={size.W} H={size.H} /> : null}
+        {(busy && !boxes.length) || phase === 'reading' ? <ScanDots W={size.W} H={size.H} /> : null}
 
         <Boxes
           key={round}
@@ -362,14 +394,14 @@ function Scanner({
               </Row>
               {configured ? (
                 <Button
-                  label={value ? `Use “${value.length > 26 ? value.slice(0, 25) + '…' : value}”` : 'Select text to use it'}
-                  icon="check"
+                  label={value ? `${useLabel} “${value.length > 24 ? value.slice(0, 23) + '…' : value}”` : 'Select text to use it'}
+                  icon={useLabel === 'Use' ? 'check' : 'attach_file'}
                   block
                   disabled={!value}
-                  onPress={() => onDone({ value, text: selText, fields: result?.fields ?? {}, photoUri: frame?.uri })}
+                  onPress={() => onDone({ mode, value, text: selText, fields: result?.fields ?? {}, photoUri: frame?.uri, base64: frame64 })}
                 />
               ) : (
-                <Button label="Use demo result" icon="science" variant="tonal" block onPress={() => onDone({ ...c.demo, photoUri: frame?.uri })} />
+                <Button label={`${useLabel} demo result`} icon="image" variant="tonal" block onPress={() => onDone({ ...c.demo, photoUri: frame?.uri })} />
               )}
             </View>
           ) : (
@@ -377,9 +409,37 @@ function Scanner({
               <View style={styles.hint}>
                 {busy || phase === 'reading' ? <ActivityIndicator size="small" color="#fff" /> : <Icon name="center_focus_weak" size={16} color="#fff" />}
                 <T variant="labelMd" color="#fff">
-                  {phase === 'reading' ? 'Reading text…' : boxes.length ? `${boxes.length} lines found • looking for the ${mode === 'id-card' ? 'ID number' : mode === 'medicine' ? 'medicine name' : 'title'}` : c.hint}
+                  {phase === 'reading' ? 'Reading text…' : boxes.length ? `${boxes.length} lines found • looking for the ${c.looking}` : c.hint}
                 </T>
               </View>
+              {modes && modes.length > 1 && phase === 'live' ? (
+                <View style={styles.modes} accessibilityRole="tablist">
+                  {modes.map((m) => {
+                    const on = m === mode;
+                    return (
+                      <Pressable
+                        key={m}
+                        accessibilityRole="tab"
+                        accessibilityState={{ selected: on }}
+                        onPress={() => {
+                          if (on) return;
+                          Haptics.selectionAsync().catch(() => {});
+                          setResult(null);
+                          setSelected([]);
+                          setFrame(null);
+                          setError(null);
+                          setMode(m);
+                        }}
+                        style={[styles.modeTab, on && styles.modeTabOn]}>
+                        <Icon name={copy[m].icon} size={16} color={on ? colors.onPrimary : '#fff'} />
+                        <T variant="labelMd" color={on ? colors.onPrimary : '#fff'}>
+                          {copy[m].tab}
+                        </T>
+                      </Pressable>
+                    );
+                  })}
+                </View>
+              ) : null}
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Capture and select text"
@@ -498,7 +558,7 @@ function ScanFrame() {
 }
 
 /** Twinkling dots while the frame is being read (Lens shows these before boxes appear). */
-function Sparkles({ W, H }: { W: number; H: number }) {
+function ScanDots({ W, H }: { W: number; H: number }) {
   const dots = useMemo(
     () => Array.from({ length: 18 }, (_, i) => ({ x: 0.15 + ((i * 37) % 70) / 100, y: 0.25 + ((i * 53) % 45) / 100, d: (i * 130) % 900 })),
     [],
@@ -565,6 +625,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
     backgroundColor: 'rgba(0,0,0,0.55)',
   },
+  modes: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: radius.full, backgroundColor: 'rgba(0,0,0,0.55)' },
+  modeTab: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: space.sm + 4, paddingVertical: space.sm, borderRadius: radius.full },
+  modeTabOn: { backgroundColor: colors.primary },
   shutter: { width: 78, height: 78, borderRadius: 39, borderWidth: 4, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   shutterInner: { width: 62, height: 62, borderRadius: 31, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   panel: { gap: space.sm, padding: space.md, borderRadius: radius.xl, backgroundColor: colors.surfaceLowest },

@@ -1,0 +1,5 @@
+{
+  "name": "carely-server",
+  "private": true,
+  "type": "module"
+}

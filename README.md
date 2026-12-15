@@ -7,7 +7,7 @@ It is built from the 25 screens of the Stitch project "Elderly Care Platform" an
 - **Family**: book caregivers, track live visits, health and medications, document vault, split-pay wallet, doctors, Carely AI.
 - **Caregiver**: job feed, active shift checklist, earnings and payouts, training, shift history.
 
-All data is mock data in `src/data/`. Buttons, sheets and flows work, but nothing is sent to a server.
+Data lives in a shared database on the Carely server (`server/`), so the three apps stay in sync. Without the server the app runs on the same demo data locally. Payments and pharmacy orders are simulated.
 
 ## Launch intro
 
@@ -18,26 +18,47 @@ A slim bar fills until the fonts are loaded, then the intro fades into the app. 
 
 Use `<Logo />` or `<Wordmark />` from `src/components/logo.tsx`, or `<Icon name="carely" />` in any icon slot.
 
-## Camera scanning and voice (AI endpoint)
+## Carely server: shared data + AI agent
 
-Camera text reading, speech-to-text and Carely AI answers use any **OpenAI-compatible API**.
-Copy `.env.example` to `.env.local` and fill it in, or set it on the phone in **Family → Settings → AI connection**
-(saved in secure storage on that phone). Without an endpoint, everything still opens and runs in demo mode.
+`server/` is a small Node server with no extra dependencies (Node 22.13+). It holds the **shared database** that links the
+patient, the family and the caregivers, keeps their apps in sync, and serves the **Carely agent** as an
+OpenAI-compatible endpoint that queries that database and answers with cards (charts, bookings, calendars…).
 
-- **Scanning** (`src/components/lens-scanner.tsx`): the real camera opens and the phone asks for camera access. While live,
-  frames are sent to the vision model about once every 1–3 seconds, depending on the model, and boxes are drawn around each line of text.
-  When it finds what it's looking for (a medicine name and strength, a 12-digit CCCD number, a document title)
-  it freezes on that frame and auto-selects the text, Google Lens style. Tap boxes to change the selection, then Copy or Use it.
-  Used by Carely AI → Scan medicine, Settings → CCCD, and Document vault → Upload.
-- **Voice** (`src/lib/use-voice-input.ts`, `src/components/voice.tsx`): the phone asks for microphone access, records with a live
-  waveform, stops by itself when you pause, and transcribes with the transcription model (Vietnamese on the elderly screens).
-  Replies are read aloud with the phone's own voice (`expo-speech`). Used by the elderly voice assistant, the Carely AI
-  voice agent and composer mic, the family voice reply, and the caregiver VN Note.
+```bash
+cp server/.env.example server/.env
+```
 
-Box positions come from the vision model, so they are approximate and lag the camera by one request; true per-frame
-on-device text boxes need a development build with ML Kit, which Expo Go can't load.
-The API key is bundled into the app if you put it in `.env.local`: use a key with a spending limit, or point the base URL at
-your own proxy and leave the key empty.
+Put your OpenAI key in `server/.env` (`OPENAI_API_KEY=…`), then:
+
+```bash
+npm run server
+```
+
+It prints a URL like `http://192.168.1.20:8787/v1`. In the app, open **Family → Settings → AI connection**, set that as
+the Base URL, leave the API key empty, and tap Test. The phone must be on the same Wi-Fi as the computer.
+
+- Without a key the server still works: the agent picks cards with a keyword router, so the demo runs offline.
+- Without the server, the app uses the same seed data on the phone ("Demo data on this phone").
+- To try the sync, open the app on two or three phones (or browser tabs) as Elderly, Family and Caregiver.
+  "I took it", SOS, caregiver check-in and tasks, and bookings made in Carely AI show up on the others within a few seconds.
+- `POST http://localhost:8787/api/reset` restores the demo data.
+
+Docs: [database and sync](docs/database.md) • [agent endpoint](docs/agent-api.md) • [Carely AI cards](docs/artifacts.md).
+
+## Camera scanning and voice
+
+- **Scanning** (`src/components/lens-scanner.tsx`): the real camera opens and the phone asks for camera access. Frames go to
+  the vision model every 1–3 seconds and boxes are drawn around each line of text. When it finds what it's looking for
+  it freezes on that frame and auto-selects the text, like Google Lens. Tap boxes to change the selection.
+  In **Carely AI** the camera has three modes (Medicine, Document, Any text) and the result is **attached to the chat**;
+  the agent receives the photo and the selected text. Settings → CCCD and Document vault → Upload use it to fill forms.
+- **Voice** (`src/lib/use-voice-input.ts`): asks for microphone access, records with a live waveform, stops when you pause,
+  and transcribes (Vietnamese on the elderly screens). Replies are read aloud with the phone's own voice (`expo-speech`).
+
+Both go through the AI connection: the Carely server (recommended, the key stays on the server) or any OpenAI-compatible
+API set directly in the app (`.env.example` or Settings). Box positions come from the vision model, so they are
+approximate and lag the camera by one request. True per-frame on-device boxes need a development build with ML Kit,
+which Expo Go can't load.
 
 ## Run it on your phone
 
@@ -82,7 +103,11 @@ src/
     caregiver/          Active shift, shift history
   components/           UI kit (buttons, cards, sheets, tabs, chart, icons, logo, intro)
   data/                 Mock data (elders, caregivers, jobs, demo AI replies)
-  lib/                  AI client (chat, vision, transcription), voice input, speech
+  lib/                  AI client, agent client, sync store, voice input, speech
+  components/artifacts/ Carely AI cards (charts, booking, calendar…)
+server/                 Carely server: SQLite schema, sync API, agent endpoint
+  core/                 Seed, artifact builders, actions, router (shared with the app)
+docs/                   Database, agent API and artifact catalog
   theme/tokens.ts       Colors, type scale, spacing from the Stitch design
 design/                 The original Stitch screens (HTML) and photos
 ```
@@ -99,5 +124,5 @@ npx expo lint
 
 ## Next steps
 
-- Connect a real backend for auth (phone OTP), bookings and payments.
-- Move the API key behind a small server proxy before sharing the app widely.
+- Replace the provisional X-Carely-User header with real sign-in (phone OTP), and connect real payments.
+- Move the server's SQLite to a hosted database and add push notifications for SOS.

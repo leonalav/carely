@@ -161,7 +161,7 @@ export async function testAiConnection() {
 
 /* ------------------------------------------------------------------ text detection (vision) */
 
-export type ScanMode = 'medicine' | 'id-card' | 'document';
+export type ScanMode = 'medicine' | 'id-card' | 'document' | 'text';
 
 export type TextBlock = {
   text: string;
@@ -193,6 +193,9 @@ const modeGoal: Record<ScanMode, string> = {
     'The user is pointing the camera at a Vietnamese Citizen ID card (CCCD). ' +
     'Auto-select the block with the 12-digit ID number. "value" is those 12 digits with no spaces. ' +
     'fields may include: name, dob, sex, nationality, expiry.',
+  text:
+    'The user wants to pick out text from anything (a letter, a sign, a label, a screen) like Google Lens text mode. ' +
+    'Auto-select the most important line or lines. "value" is the selected text exactly as written. fields may include: language.',
   document:
     'The user is pointing the camera at a medical document (prescription, lab result, discharge summary, insurance card). ' +
     'Auto-select the title line. "value" is a short title for filing it (max 6 words). ' +

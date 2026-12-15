@@ -116,7 +116,7 @@ export default function Health() {
 
       <Card tone="low" href="/family/ai">
         <Row>
-          <IconTile name="auto_awesome" tone="primary" />
+          <IconTile name="query_stats" tone="primary" />
           <View style={{ flex: 1 }}>
             <T variant="titleMd">Ask Carely AI about trends</T>
             <T variant="labelSm" color={colors.onSurfaceVariant}>

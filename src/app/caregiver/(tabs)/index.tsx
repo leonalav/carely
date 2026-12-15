@@ -8,6 +8,8 @@ import { T } from '@/components/text';
 import { Avatar, Badge, Button, Card, Grid, IconButton, Row, SectionHeader, Screen, Sheet, useInfoSheet } from '@/components/ui';
 import { jobs } from '@/data/jobs';
 import { VoiceSheet } from '@/components/voice';
+import { ackAlert, useCaregiverJobs, useOpenAlerts, useTodayVisit, vnTime } from '@/lib/care-data';
+import { write } from '@/lib/store';
 import { photos, vnd } from '@/data/mock';
 import { colors, radius, space } from '@/theme/tokens';
 
@@ -24,7 +26,11 @@ const modules = [
 export default function CaregiverHome() {
   const [info, sheet] = useInfoSheet();
   const [online, setOnline] = useState(true);
-  const [checkedIn, setCheckedIn] = useState(false);
+  // Shared data: what the family booked and what's happening today.
+  const today = useTodayVisit({ caregiverId: 'minh-anh' });
+  const myJobs = useCaregiverJobs('minh-anh').filter((j) => j.booking);
+  const alerts = useOpenAlerts();
+  const checkedIn = !!today.visit?.check_in_at;
   const [accepted, setAccepted] = useState(false);
   const [sos, setSos] = useState(false);
   const [dictating, setDictating] = useState(false);
@@ -39,6 +45,22 @@ export default function CaregiverHome() {
           onHelp={() => info('Carely caregiver support', 'Call 1900 6868 any time. Use the shield for a safety SOS during a shift.')}
         />
       }>
+      {alerts.map((a) => (
+        <Card key={a.id} style={{ borderColor: colors.error, backgroundColor: colors.errorContainer }}>
+          <Row>
+            <Icon name="emergency" color={colors.error} />
+            <View style={{ flex: 1 }}>
+              <T variant="titleMd" color={colors.onErrorContainer}>
+                {a.kind === 'sos' ? `SOS from ${a.who}` : 'Alert'} • {vnTime(a.created_at)}
+              </T>
+              <T variant="labelSm" color={colors.onErrorContainer}>
+                {a.body}
+              </T>
+            </View>
+          </Row>
+          <Button label="I’m on my way" icon="directions_run" variant="danger" small block onPress={() => ackAlert(a.id, 'minh-anh')} />
+        </Card>
+      ))}
       <Row style={{ alignItems: 'stretch' }}>
         <Card tone={online ? 'success' : 'low'} onPress={() => setOnline((o) => !o)} style={{ flex: 1 }} padding={space.sm + 4}>
           <T variant="labelSm" color={colors.onSurfaceVariant}>
@@ -73,7 +95,11 @@ export default function CaregiverHome() {
               <T variant="labelMd" color={colors.primary}>
                 09:00 – 13:00
               </T>
-              <Badge label={checkedIn ? 'Checked in 09:02' : 'Starts in 25m'} icon="schedule" tone={checkedIn ? 'success' : 'warning'} />
+              <Badge
+                label={checkedIn ? `Checked in ${vnTime(today.visit?.check_in_at)}` : today.visit ? `Starts ${vnTime(today.visit.start_at)}` : 'No shift today'}
+                icon="schedule"
+                tone={checkedIn ? 'success' : 'warning'}
+              />
             </Row>
             <T variant="titleMd">Mrs. Nguyen Thi Lan (76)</T>
             <T variant="labelSm" color={colors.onSurfaceVariant}>
@@ -92,14 +118,14 @@ export default function CaregiverHome() {
           <Button
             label={checkedIn ? 'Checked in' : 'Check in'}
             icon={checkedIn ? 'check_circle' : 'photo_camera'}
-            disabled={checkedIn}
+            disabled={checkedIn || !today.visit}
             style={{ flex: 1 }}
             onPress={() => {
-              setCheckedIn(true);
+              if (today.visit) write('visits', { id: today.visit.id, status: 'in_progress', check_in_at: new Date().toISOString() });
               info('Checked in', 'GPS verified at 214 Pasteur and selfie captured. The family has been notified.');
             }}
           />
-          <Button label="Tasks (2/6)" icon="checklist" variant="tonal" style={{ flex: 1 }} href="/caregiver/shift" />
+          <Button label={`Tasks (${today.done}/${today.total})`} icon="checklist" variant="tonal" style={{ flex: 1 }} href="/caregiver/shift" />
         </Row>
         <Row gap={space.xs}>
           {[
@@ -145,6 +171,28 @@ export default function CaregiverHome() {
           +350,000₫ surge bonus
         </T>
       </Card>
+
+      {myJobs.length ? (
+        <>
+          <SectionHeader title={`New bookings (${myJobs.length})`} />
+          {myJobs.map((j) => (
+            <Card key={j.id} highlight>
+              <Row>
+                <Icon name="event_available" color={colors.primary} />
+                <View style={{ flex: 1 }}>
+                  <T variant="titleMd">
+                    {j.patient?.short_name} • {new Date(new Date(j.start_at).getTime() + 7 * 3600000).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}
+                  </T>
+                  <T variant="labelSm" color={colors.onSurfaceVariant}>
+                    {vnTime(j.start_at)}–{vnTime(j.end_at)} • booked by {j.requestedBy?.short_name ?? 'family'} • {vnd(j.price_vnd ?? 0)}
+                  </T>
+                </View>
+                <Badge label="Confirmed" icon="check" />
+              </Row>
+            </Card>
+          ))}
+        </>
+      ) : null}
 
       <SectionHeader title="Urgent & nearby jobs" action="See all (6)" href="/caregiver/jobs" />
       <Card highlight="warning">

@@ -14,6 +14,7 @@ const threads: { icon: string; title: string; time: string; href: Href; day: 'To
   { icon: 'monitoring', title: '7-day BP & sugar summary', time: '07:15', href: '/family/ai/chat', day: 'Today' },
   { icon: 'person_check', title: 'Book Minh Anh tomorrow', time: '19:20', href: '/family/ai/chat', day: 'Yesterday' },
   { icon: 'photo_camera', title: 'Medication look-up', time: '14:05', href: '/family/ai/scan', day: 'Yesterday' },
+  { icon: 'dashboard_customize', title: 'All Carely AI cards', time: '', href: '/family/ai/artifacts', day: 'Yesterday' },
 ];
 
 /**
@@ -27,6 +28,9 @@ export function AiShell({
   placeholder = 'Ask Carely AI…',
   active,
   onCamera,
+  tray,
+  hasAttachments,
+  onVoice,
 }: {
   header: ReactNode;
   children: ReactNode;
@@ -36,6 +40,12 @@ export function AiShell({
   active?: 'chat' | 'scan';
   /** Camera button in the composer. Defaults to opening the medicine scanner. */
   onCamera?: () => void;
+  /** Shown above the composer (pending attachments). */
+  tray?: ReactNode;
+  /** Allow sending with no text when something is attached. */
+  hasAttachments?: boolean;
+  /** Voice input result handler; defaults to sending it as a message. */
+  onVoice?: (text: string) => void;
 }) {
   const [drawer, setDrawer] = useState(false);
   const [voice, setVoice] = useState(false);
@@ -45,7 +55,7 @@ export function AiShell({
 
   const send = () => {
     const t = text.trim();
-    if (!t) return;
+    if (!t && !hasAttachments) return;
     onSend(t);
     setText('');
   };
@@ -76,8 +86,9 @@ export function AiShell({
           {children}
         </ScrollView>
         <View style={[styles.composerWrap, { paddingBottom: Math.max(insets.bottom, space.md) }]}>
+          {tray}
           <View style={styles.composer}>
-            <Pressable accessibilityRole="button" accessibilityLabel="Scan medicine" onPress={onCamera ?? (() => router.push('/family/ai/scan?open=1'))} style={styles.composerIcon}>
+            <Pressable accessibilityRole="button" accessibilityLabel="Open camera" onPress={onCamera ?? (() => router.push('/family/ai?camera=medicine'))} style={styles.composerIcon}>
               <Icon name="photo_camera" size={20} color={colors.primary} />
             </Pressable>
             <TextInput
@@ -90,7 +101,7 @@ export function AiShell({
               accessibilityLabel="Message Carely AI"
               style={styles.input}
             />
-            {text.trim() ? null : (
+            {text.trim() || hasAttachments ? null : (
               <Pressable accessibilityRole="button" accessibilityLabel="Speak your question" onPress={() => setVoice(true)} style={styles.composerIcon}>
                 <Icon name="mic" size={20} color={colors.primary} />
               </Pressable>
@@ -102,7 +113,7 @@ export function AiShell({
         </View>
       </View>
 
-      <VoiceSheet visible={voice} onClose={() => setVoice(false)} onResult={onSend} title="Ask Carely AI" />
+      <VoiceSheet visible={voice} onClose={() => setVoice(false)} onResult={onVoice ?? onSend} title="Ask Carely AI" />
 
       <Modal visible={drawer} transparent animationType="fade" onRequestClose={() => setDrawer(false)}>
         <Pressable style={styles.scrim} onPress={() => setDrawer(false)} accessibilityLabel="Close chat history" />
@@ -191,7 +202,7 @@ function RailButton({
 }
 
 /** The header used by the AI screens. */
-export function AiHeader({ title, back, right }: { title: string; back?: boolean; right?: ReactNode }) {
+export function AiHeader({ title, back, right, status }: { title: string; back?: boolean; right?: ReactNode; status?: ReactNode }) {
   return (
     <View style={styles.header}>
       <Row style={{ flex: 1, minWidth: 0 }}>
@@ -204,17 +215,19 @@ export function AiHeader({ title, back, right }: { title: string; back?: boolean
             <Icon name="arrow_back" size={20} />
           </Pressable>
         ) : (
-          <View style={[styles.railButton, { width: 36, height: 36, backgroundColor: colors.primary }]}>
-            <Icon name="auto_awesome" size={18} color={colors.onPrimary} />
+          <View style={[styles.railButton, { width: 36, height: 36, backgroundColor: colors.surfaceLowest }, styles.outlined]}>
+            <Icon name="carely" size={24} />
           </View>
         )}
         <View style={{ flex: 1, minWidth: 0 }}>
           <T variant="titleMd" numberOfLines={1}>
             {title}
           </T>
-          <T variant="labelSm" color={colors.primary}>
-            Synced with Carely
-          </T>
+          {status ?? (
+            <T variant="labelSm" color={colors.primary}>
+              Synced with Carely
+            </T>
+          )}
         </View>
       </Row>
       {right}
@@ -228,9 +241,7 @@ export function AiMessage({ children, tag }: { children: ReactNode; tag?: string
     <View style={styles.aiMsg}>
       <Row style={{ justifyContent: 'space-between' }}>
         <Row gap={space.xs}>
-          <View style={styles.aiDot}>
-            <Icon name="auto_awesome" size={14} color={colors.onPrimary} />
-          </View>
+          <Icon name="carely" size={20} />
           <T variant="labelMd">Carely AI</T>
         </Row>
         {tag ? (
@@ -334,14 +345,6 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.outlineVariant,
     backgroundColor: colors.surfaceLowest,
-  },
-  aiDot: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   tag: {
     paddingHorizontal: space.sm,

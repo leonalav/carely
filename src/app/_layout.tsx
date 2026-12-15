@@ -16,6 +16,8 @@ import { View } from 'react-native';
 
 import { Intro } from '@/components/intro';
 import { ElderProvider } from '@/data/elder-context';
+import { useAiConfig } from '@/lib/ai';
+import { connect } from '@/lib/store';
 import { colors } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -32,6 +34,12 @@ export default function RootLayout() {
   });
 
   const ready = loaded || !!error;
+  const { config } = useAiConfig();
+
+  // Sync with the Carely server whenever the AI connection points at one.
+  useEffect(() => {
+    connect();
+  }, [config.baseUrl]);
   const [intro, setIntro] = useState(true);
 
   // The intro draws the same cream background and mark as the native splash,

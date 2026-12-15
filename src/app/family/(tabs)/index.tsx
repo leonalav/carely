@@ -25,6 +25,7 @@ import {
 } from '@/components/ui';
 import { useElder } from '@/data/elder-context';
 import { photos, SUPPORT_LINE } from '@/data/mock';
+import { ackAlert, useLastVisit, useLatestVitals, useOpenAlerts, useTodayDoses, useTodayVisit, vnTime } from '@/lib/care-data';
 import { colors, radius, space } from '@/theme/tokens';
 
 /** "Family App Home". */
@@ -33,6 +34,21 @@ export default function FamilyHome() {
   const [info, sheet] = useInfoSheet();
   const [switcher, setSwitcher] = useState(false);
   const [trends, setTrends] = useState<Metric | null>(null);
+  // Live, shared with the caregiver's and Mrs. Lan's apps.
+  const today = useTodayVisit({ patientId: active.id });
+  const vitals = useLatestVitals(active.id);
+  const doses = useTodayDoses(active.id);
+  const alerts = useOpenAlerts(active.id);
+  const lastVisit = useLastVisit(active.id);
+  const cgName = today.caregiver?.short_name ?? 'Minh Anh';
+  const visitBadge = !today.visit
+    ? 'No visit today'
+    : today.visit.status === 'in_progress'
+      ? `On site since ${vnTime(today.visit.check_in_at)}`
+      : today.visit.status === 'completed'
+        ? `Finished ${vnTime(today.visit.check_out_at)}`
+        : `Starts ${vnTime(today.visit.start_at)}`;
+  const vit = (k: string, fallback: string) => vitals[k]?.value ?? fallback;
 
   return (
     <Screen
@@ -70,17 +86,37 @@ export default function FamilyHome() {
           <IconButton
             name="notifications"
             label="Alerts"
-            badge="1"
+            badge={alerts.length ? String(alerts.length) : undefined}
             onPress={() =>
               info(
-                'Active Alerts (1)',
-                'Reminder: Evening blood pressure medication window opens at 07:00 PM. No missed visits or abnormal vitals today.',
+                `Active alerts (${alerts.length})`,
+                alerts.length ? alerts.map((a) => `${vnTime(a.created_at)} ${a.body}`).join('\n') : 'No open alerts. Missed doses, abnormal vitals and SOS from Mrs. Lan or the caregiver show up here.',
               )
             }
           />
           <HelpButton compact onPress={() => info('24/7 Carely Support', `Call ${SUPPORT_LINE} anytime.`)} />
         </View>
       }>
+      {alerts.map((a) => (
+        <Card key={a.id} highlight="warning" style={{ borderColor: colors.error, backgroundColor: colors.errorContainer }}>
+          <Row>
+            <Icon name="emergency" color={colors.error} />
+            <View style={{ flex: 1 }}>
+              <T variant="titleMd" color={colors.onErrorContainer}>
+                {a.kind === 'sos' ? `SOS from ${a.who}` : 'Alert'} • {vnTime(a.created_at)}
+              </T>
+              <T variant="labelSm" color={colors.onErrorContainer}>
+                {a.body}
+              </T>
+            </View>
+          </Row>
+          <Row>
+            <Button label="Call 115" icon="call" variant="danger" small style={{ flex: 1 }} onPress={() => info('Calling 115', 'Emergency services are being called.')} />
+            <Button label="I’m handling it" icon="check" variant="inverse" small style={{ flex: 1 }} onPress={() => ackAlert(a.id, 'minh')} />
+          </Row>
+        </Card>
+      ))}
+
       {/* 1. Primary actions */}
       <Row>
         <Button label="Book caregiver" icon="add_circle" href="/family/book" style={{ flex: 1 }} />
@@ -92,8 +128,8 @@ export default function FamilyHome() {
         <Row style={{ alignItems: 'flex-start' }}>
           <Avatar source={photos.minhAnh} size={52} />
           <View style={{ flex: 1, gap: 2 }}>
-            <Badge label="En route • 12m" icon="directions_walk" />
-            <T variant="titleMd">Minh Anh • Preferred</T>
+            <Badge label={visitBadge} icon={today.visit?.status === 'in_progress' ? 'location_on' : 'schedule'} tone={today.visit?.status === 'in_progress' ? 'success' : 'secondary'} />
+            <T variant="titleMd">{cgName} • Preferred</T>
             <T variant="labelSm" color={colors.onSurfaceVariant}>
               09:00 – 13:00 • Post-hospital care
             </T>
@@ -109,7 +145,7 @@ export default function FamilyHome() {
         <Row style={styles.inlineNote}>
           <Icon name="verified_user" size={18} color={colors.primary} />
           <T variant="labelSm" style={{ flex: 1 }}>
-            GPS check-in & 6-task checklist ready
+            {today.total ? `${today.done}/${today.total} tasks done${today.last ? ` • ${today.last.label}` : ''}` : 'GPS check-in & checklist ready'}
           </T>
           <Button label="Track" variant="text" href="/family/visit" />
         </Row>
@@ -130,21 +166,27 @@ export default function FamilyHome() {
       {/* 3. Vitals */}
       <SectionHeader title="Health & vitals today" action="Trends" onAction={() => setTrends('bp')} />
       <Row style={{ alignItems: 'stretch' }}>
-        <VitalTile label="Blood pressure" value={active.vitals.bp} foot="Normal" footIcon="check_circle" onPress={() => setTrends('bp')} />
-        <VitalTile label="Blood sugar" value={active.vitals.sugar} foot="mg/dL" onPress={() => setTrends('sugar')} />
-        <VitalTile label="SpO₂ / Pulse" value={active.vitals.spo2} foot={active.vitals.pulse} onPress={() => setTrends('spo2')} />
+        <VitalTile
+          label="Blood pressure"
+          value={vit('bp', active.vitals.bp)}
+          foot={vitals.bp ? `${vitals.bp.status === 'ok' ? 'Normal' : 'High'} • ${vnTime(vitals.bp.at)}` : 'Normal'}
+          footIcon={vitals.bp?.status === 'ok' ? 'check_circle' : 'error'}
+          onPress={() => setTrends('bp')}
+        />
+        <VitalTile label="Blood sugar" value={vit('sugar', active.vitals.sugar)} foot="mg/dL" onPress={() => setTrends('sugar')} />
+        <VitalTile label="SpO₂ / Pulse" value={vitals.spo2 ? `${vitals.spo2.value}%` : active.vitals.spo2} foot={vitals.pulse ? `${vitals.pulse.value} bpm` : active.vitals.pulse} onPress={() => setTrends('spo2')} />
       </Row>
       <Row style={{ alignItems: 'stretch' }}>
         <Card href="/family/medications" style={{ flex: 1 }}>
           <Row>
             <IconTile name="medication" tone="success" size={36} />
             <T variant="labelSm" color={colors.primary}>
-              2/3 taken
+              {doses.taken}/{doses.total} taken
             </T>
           </Row>
           <T variant="titleMd">Medications</T>
           <T variant="labelSm" color={colors.onSurfaceVariant}>
-            Next at 07:00 PM
+            {doses.next ? `Next ${doses.next.time} • ${doses.next.name}` : 'All done today'}
           </T>
         </Card>
         <Card
@@ -175,7 +217,7 @@ export default function FamilyHome() {
           <View style={{ flex: 1 }}>
             <T variant="titleMd">Yesterday’s visit report</T>
             <T variant="labelSm" color={colors.onSurfaceVariant}>
-              Mood: Great • Ate full lunch • 2 photos
+              {lastVisit ? `Mood: ${lastVisit.mood ?? '—'} • ${lastVisit.summary ?? ''}` : 'Mood: Great • Ate full lunch • 2 photos'}
             </T>
           </View>
           <Icon name="chevron_right" color={colors.onSurfaceVariant} />
@@ -190,7 +232,7 @@ export default function FamilyHome() {
           <ModuleTile key="v" icon="folder_shared" title="Document vault" sub="Rx, BHYT, IDs" href="/family/vault" />,
           <ModuleTile key="c" icon="assignment" title="Care plan" sub="Needs & diet" href={{ pathname: '/family/vault', params: { tab: 'careplan' } }} />,
           <ModuleTile key="w" icon="account_balance_wallet" title="Plan & wallet" sub="MoMo, split pay" href="/family/wallet" />,
-          <ModuleTile key="a" icon="auto_awesome" title="Carely AI" sub="Scan & ask" href="/family/ai" />,
+          <ModuleTile key="a" icon="forum" title="Carely AI" sub="Scan & ask" href="/family/ai" />,
           <ModuleTile
             key="s"
             icon="support_agent"
@@ -206,10 +248,10 @@ export default function FamilyHome() {
       {/* 6. Carely AI */}
       <Row style={{ justifyContent: 'space-between' }}>
         <T variant="titleMd">Carely AI</T>
-        <Badge label="Chat & Voice" icon="auto_awesome" tone="secondary" />
+        <Badge label="Chat & Voice" icon="forum" tone="secondary" />
       </Row>
       <Row style={{ alignItems: 'stretch' }}>
-        <Card href="/family/ai/scan?open=1" style={{ flex: 1 }}>
+        <Card href="/family/ai?camera=medicine" style={{ flex: 1 }}>
           <IconTile name="photo_camera" tone="primary" />
           <T variant="titleMd">Medication look-up</T>
           <T variant="labelSm" color={colors.onSurfaceVariant}>
